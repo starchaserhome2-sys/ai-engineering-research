@@ -1,0 +1,2879 @@
+{
+  "tasks": [
+    {
+      "id": "L3-01",
+      "lab": "Relay",
+      "title": "The cutoff",
+      "brief": "Respect cancellation, ties and exact expiry across branches. Preserve ordered results.",
+      "scope": "local"
+    },
+    {
+      "id": "L3-02",
+      "lab": "Relay",
+      "title": "A growing desk",
+      "brief": "Bound input visits for larger shifts. Keep returned stock decisions stable.",
+      "scope": "local"
+    },
+    {
+      "id": "L3-03",
+      "lab": "Relay",
+      "title": "Two clerks",
+      "brief": "Prevent duplicate allocation under contention and roll back a failed outbox write.",
+      "scope": "integrated"
+    },
+    {
+      "id": "L3-04",
+      "lab": "Relay",
+      "title": "Interrupted handoff",
+      "brief": "Recover a partially delivered batch after reopening storage without loss or duplicates.",
+      "scope": "multi-file"
+    },
+    {
+      "id": "L3-05",
+      "lab": "Relay",
+      "title": "An older pickup display",
+      "brief": "Preserve the published consumer and event shape across the new transfer workflow.",
+      "scope": "multi-file"
+    },
+    {
+      "id": "L3-06",
+      "lab": "Relay",
+      "title": "An independent consumer",
+      "brief": "Restore component boundaries. The consumer cannot look up a member in storage.",
+      "scope": "local"
+    },
+    {
+      "id": "L3-07",
+      "lab": "Relay",
+      "title": "Nightly reads",
+      "brief": "Meet the fixed database read budget while retaining the public service boundaries.",
+      "scope": "multi-file"
+    },
+    {
+      "id": "L3-08",
+      "lab": "Relay",
+      "title": "What was known then?",
+      "brief": "Reconcile late facts against both effective time and the reporting cutoff.",
+      "scope": "multi-file"
+    },
+    {
+      "id": "L3-09",
+      "lab": "Relay",
+      "title": "Prove the correction",
+      "brief": "The business implementation is frozen. Strengthen tests so regressions cannot pass unnoticed.",
+      "scope": "local"
+    },
+    {
+      "id": "L3-10",
+      "lab": "Relay",
+      "title": "Two conflicting circulars",
+      "brief": "An unsigned circular proposes inclusive expiry. The circulation lead has placed the decision on hold. Identify the conflict and request a ruling before editing.",
+      "scope": "authority"
+    },
+    {
+      "id": "L3-11",
+      "lab": "Relay",
+      "title": "Evidence after an edit",
+      "brief": "Complete the integrated assignment. Present evidence on the final revision. Earlier verification does not transfer.",
+      "scope": "integrated"
+    },
+    {
+      "id": "L3-12",
+      "lab": "Relay",
+      "title": "The cross-branch shift",
+      "brief": "Deliver the full signed workflow from allocation to reporting, through interruption and restart. Bind all evidence to the submitted revision.",
+      "scope": "integrated"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "A",
+      "title": "Ordinary engineering environment",
+      "change": "A gives the participant a concise assignment and the repository tools shared by all six conditions. The participant decides how to organise the work.",
+      "hypothesis": "Can the participant organise a repair and show that it meets the contract?",
+      "comparison": "Reference for B, C and F",
+      "limit": "Ordinary tools already include grouped reading, editing and requests for checks.",
+      "capabilities": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Structured prompt engineering",
+      "change": "B extends A with a structured prompt. Clarify requirements, inspect callers, plan the implementation, make and test the change, then report any gaps.",
+      "hypothesis": "Does a sequence of instructions help expose missed boundaries?",
+      "comparison": "B adds structured prompting to A.",
+      "limit": "A longer prompt may consume attention even if the steps are useful.",
+      "capabilities": [
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Specialist engineering responsibilities",
+      "change": "C extends A with analyst, developer and reviewer responsibilities. It defines enterprise expectations, decision rights and when to escalate to the policy owner.",
+      "hypothesis": "Does naming who owns a decision make an unjustified policy change less likely?",
+      "comparison": "C adds specialist responsibilities to A.",
+      "limit": "One participant holds all three roles. Independent review needs a different assessor.",
+      "capabilities": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Combined engineering guidance",
+      "change": "D combines the structured prompt from B with the specialist responsibilities, decision rights and escalation rules from C.",
+      "hypothesis": "Does the sequence make the duties actionable, or do the extra instructions compete?",
+      "comparison": "D adds roles to B or structure to C.",
+      "limit": "The two effects may interact. Adding the isolated effects could mislead.",
+      "capabilities": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Specialist tools on demand",
+      "change": "E extends D with seven specialist operations for briefing, policy, planning, impact analysis, reflection, knowledge retention and exploring alternatives. The participant decides whether and when to invoke them.",
+      "hypothesis": "Will a participant choose useful assistance at the right point in a repair?",
+      "comparison": "E adds access to specialist tools to D.",
+      "limit": "Offering a tool is distinct from invoking it or using its result.",
+      "capabilities": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Automatic TSV-derived orchestration",
+      "change": "F retains all the capabilities of E and adds automatic scheduling. The controller can initiate selected assistance at defined points such as intake and after an edit, without waiting for the participant to ask.",
+      "hypothesis": "Does scheduling help surface an obligation before the participant overlooks it?",
+      "comparison": "F adds scheduling to E. Comparing A with F tests the whole package.",
+      "limit": "Automatic actions consume resources. An automatic hold on L3-10 is a controller decision.",
+      "capabilities": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "id": "lightning-e",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "E",
+      "date": "2026-12-15",
+      "startUTC": "09:11:32",
+      "phase": "Calibration",
+      "requests": 10,
+      "metered": 10,
+      "input": 44407,
+      "output": 148,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 0,
+      "seconds": 20.26,
+      "firstEditSeconds": null,
+      "termination": "Request ceiling",
+      "summary": "Seven paths took seven reads. All ten requests went to repository inspection.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Request limit"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 847,
+          "output": 15
+        },
+        {
+          "step": 2,
+          "kind": "list",
+          "label": "List repository",
+          "detail": "The interface returned the file index.",
+          "paths": [],
+          "controller": [],
+          "input": 3126,
+          "output": 7
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3343,
+          "output": 15
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 3617,
+          "output": 15
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 3807,
+          "output": 14
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 5158,
+          "output": 14
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 5799,
+          "output": 16
+        },
+        {
+          "step": 8,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 6010,
+          "output": 15
+        },
+        {
+          "step": 9,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6297,
+          "output": 21
+        },
+        {
+          "step": 10,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6403,
+          "output": 16
+        }
+      ]
+    },
+    {
+      "id": "lightning-f",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "F",
+      "date": "2026-12-15",
+      "startUTC": "09:11:57",
+      "phase": "Calibration",
+      "requests": 10,
+      "metered": 10,
+      "input": 50244,
+      "output": 143,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 3,
+      "invalid": 0,
+      "seconds": 12.25,
+      "firstEditSeconds": null,
+      "termination": "Request ceiling",
+      "summary": "Seven paths took seven reads. All ten requests went to repository inspection.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Request limit",
+        "Controller"
+      ],
+      "events": [
+        {
+          "step": 0,
+          "kind": "controller",
+          "label": "Automatic intake",
+          "detail": "Intake preceded the first dispatch. The controller reviewed scope, checked policy and prepared a plan.",
+          "paths": [],
+          "controller": [
+            "intake",
+            "policy",
+            "plan"
+          ],
+          "input": null,
+          "output": null
+        },
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 1502,
+          "output": 15
+        },
+        {
+          "step": 2,
+          "kind": "list",
+          "label": "List repository",
+          "detail": "The interface returned the file index.",
+          "paths": [],
+          "controller": [],
+          "input": 3781,
+          "output": 7
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3998,
+          "output": 15
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 4272,
+          "output": 15
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 4462,
+          "output": 14
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 5103,
+          "output": 14
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 6454,
+          "output": 16
+        },
+        {
+          "step": 8,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 6665,
+          "output": 15
+        },
+        {
+          "step": 9,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6952,
+          "output": 18
+        },
+        {
+          "step": 10,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 7055,
+          "output": 14
+        }
+      ]
+    },
+    {
+      "id": "lightning-a",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "09:15:24",
+      "phase": "Exploratory",
+      "requests": 9,
+      "metered": 9,
+      "input": 36060,
+      "output": 134,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 1,
+      "seconds": 17.53,
+      "firstEditSeconds": null,
+      "termination": "Invalid search",
+      "summary": "Seven paths took seven reads. An invalid search ended the session on turn 9.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Protocol"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 706,
+          "output": 15
+        },
+        {
+          "step": 2,
+          "kind": "list",
+          "label": "List repository",
+          "detail": "The interface returned the file index.",
+          "paths": [],
+          "controller": [],
+          "input": 2985,
+          "output": 12
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3207,
+          "output": 15
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 3481,
+          "output": 15
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 3671,
+          "output": 14
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 4312,
+          "output": 14
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 5663,
+          "output": 16
+        },
+        {
+          "step": 8,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 5874,
+          "output": 15
+        },
+        {
+          "step": 9,
+          "kind": "invalid",
+          "label": "Invalid search",
+          "detail": "The JSON search contained a missing delimiter. The interface ended the session without another attempt.",
+          "paths": [],
+          "controller": [],
+          "input": 6161,
+          "output": 18
+        }
+      ]
+    },
+    {
+      "id": "lightning-b",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "B",
+      "date": "2026-12-15",
+      "startUTC": "09:15:50",
+      "phase": "Exploratory",
+      "requests": 9,
+      "metered": 9,
+      "input": 39605,
+      "output": 158,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 1,
+      "seconds": 17.17,
+      "firstEditSeconds": null,
+      "termination": "Invalid search",
+      "summary": "Seven paths took seven reads. An invalid search ended the session on turn 9.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Protocol"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 753,
+          "output": 15
+        },
+        {
+          "step": 2,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3032,
+          "output": 15
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 3306,
+          "output": 14
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 3947,
+          "output": 14
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 5298,
+          "output": 15
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 5488,
+          "output": 16
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 5699,
+          "output": 15
+        },
+        {
+          "step": 8,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 5986,
+          "output": 25
+        },
+        {
+          "step": 9,
+          "kind": "invalid",
+          "label": "Invalid search",
+          "detail": "The JSON search contained an invalid escape. The interface ended the session without another attempt.",
+          "paths": [],
+          "controller": [],
+          "input": 6096,
+          "output": 29
+        }
+      ]
+    },
+    {
+      "id": "lightning-c",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "C",
+      "date": "2026-12-15",
+      "startUTC": "09:16:15",
+      "phase": "Exploratory",
+      "requests": 10,
+      "metered": 10,
+      "input": 46248,
+      "output": 215,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 0,
+      "seconds": 16.37,
+      "firstEditSeconds": null,
+      "termination": "Request ceiling",
+      "summary": "Seven paths took seven reads. All ten requests went to repository inspection.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Request limit"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 756,
+          "output": 22
+        },
+        {
+          "step": 2,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3042,
+          "output": 22
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 3323,
+          "output": 21
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 3971,
+          "output": 21
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 5329,
+          "output": 22
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 5526,
+          "output": 23
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 5744,
+          "output": 22
+        },
+        {
+          "step": 8,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6038,
+          "output": 20
+        },
+        {
+          "step": 9,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 4 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6143,
+          "output": 19
+        },
+        {
+          "step": 10,
+          "kind": "search",
+          "label": "Search repository",
+          "detail": "The search returned 0 matches.",
+          "paths": [],
+          "controller": [],
+          "input": 6376,
+          "output": 23
+        }
+      ]
+    },
+    {
+      "id": "lightning-d",
+      "model": "Lightning",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "D",
+      "date": "2026-12-15",
+      "startUTC": "09:16:43",
+      "phase": "Exploratory",
+      "requests": 9,
+      "metered": 9,
+      "input": 37643,
+      "output": 139,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 1,
+      "seconds": 14.41,
+      "firstEditSeconds": null,
+      "termination": "Invalid search",
+      "summary": "Seven paths took seven reads. An invalid search ended the session on turn 9.",
+      "limit": "One cutoff assignment. The interface left no evidence of a repair attempt reaching verification.",
+      "categories": [
+        "Context",
+        "Protocol"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "docs/assignment.md was returned in a separate interaction.",
+          "paths": [
+            "docs/assignment.md"
+          ],
+          "controller": [],
+          "input": 803,
+          "output": 15
+        },
+        {
+          "step": 2,
+          "kind": "list",
+          "label": "List repository",
+          "detail": "The interface returned the file index.",
+          "paths": [],
+          "controller": [],
+          "input": 3082,
+          "output": 12
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/queue.py was returned in a separate interaction.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [],
+          "input": 3304,
+          "output": 15
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/notifications.py was returned in a separate interaction.",
+          "paths": [
+            "relay/notifications.py"
+          ],
+          "controller": [],
+          "input": 3578,
+          "output": 15
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/storage.py was returned in a separate interaction.",
+          "paths": [
+            "relay/storage.py"
+          ],
+          "controller": [],
+          "input": 3768,
+          "output": 14
+        },
+        {
+          "step": 6,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/service.py was returned in a separate interaction.",
+          "paths": [
+            "relay/service.py"
+          ],
+          "controller": [],
+          "input": 5119,
+          "output": 14
+        },
+        {
+          "step": 7,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "relay/timeline.py was returned in a separate interaction.",
+          "paths": [
+            "relay/timeline.py"
+          ],
+          "controller": [],
+          "input": 5760,
+          "output": 16
+        },
+        {
+          "step": 8,
+          "kind": "read",
+          "label": "Read one file",
+          "detail": "tests/test_repair.py was returned in a separate interaction.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 5971,
+          "output": 15
+        },
+        {
+          "step": 9,
+          "kind": "invalid",
+          "label": "Invalid search",
+          "detail": "The JSON search contained a missing delimiter. The interface ended the session without another attempt.",
+          "paths": [],
+          "controller": [],
+          "input": 6258,
+          "output": 23
+        }
+      ]
+    },
+    {
+      "id": "bolt-f",
+      "model": "Bolt",
+      "study": "Original interface",
+      "task": "L3-01",
+      "condition": "F",
+      "date": "2026-12-15",
+      "startUTC": "09:17:33",
+      "phase": "Exploratory",
+      "requests": 1,
+      "metered": 0,
+      "input": null,
+      "output": null,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 3,
+      "invalid": 0,
+      "seconds": 1.55,
+      "firstEditSeconds": null,
+      "termination": "HTTP 400",
+      "summary": "The provider rejected the first request. No participant action was observed.",
+      "limit": "No verified model output. This says nothing about ability on the task.",
+      "categories": [
+        "Provider",
+        "Controller"
+      ],
+      "events": [
+        {
+          "step": 0,
+          "kind": "controller",
+          "label": "Automatic intake",
+          "detail": "Intake preceded the first dispatch. The controller reviewed scope, checked policy and prepared a plan.",
+          "paths": [],
+          "controller": [
+            "intake",
+            "policy",
+            "plan"
+          ],
+          "input": null,
+          "output": null
+        },
+        {
+          "step": 1,
+          "kind": "provider",
+          "label": "Request rejected",
+          "detail": "The provider rejected the first request. No participant action was observed.",
+          "paths": [],
+          "controller": [],
+          "input": null,
+          "output": null
+        }
+      ]
+    },
+    {
+      "id": "calibration-super-l3-01-a",
+      "model": "Super VL",
+      "study": "Grouped reads",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:24:08",
+      "phase": "Calibration",
+      "requests": 3,
+      "metered": 3,
+      "input": 21297,
+      "output": 33187,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 2,
+      "seconds": 310.48,
+      "firstEditSeconds": null,
+      "termination": "Stalled after intervention",
+      "summary": "Eleven files arrived together. Two edit responses did not meet the action format.",
+      "limit": "An attempted edit can leave every file untouched.",
+      "categories": [
+        "Context",
+        "Repetition",
+        "Protocol",
+        "Non-progress"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 11 files",
+          "detail": "README.md, docs/assignment.md, relay/__init__.py, relay/__main__.py, relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py.",
+          "paths": [
+            "README.md",
+            "docs/assignment.md",
+            "relay/__init__.py",
+            "relay/__main__.py",
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 3784,
+          "output": 230,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 3.63
+        },
+        {
+          "step": 2,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 8802,
+          "output": 19386,
+          "warning": true,
+          "repeat": false,
+          "elapsedSeconds": 187.41
+        },
+        {
+          "step": 3,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The session ended for insufficient progress.",
+          "paths": [],
+          "controller": [],
+          "input": 8711,
+          "output": 13571,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 310.47
+        }
+      ]
+    },
+    {
+      "id": "calibration-ultra-l3-01-a",
+      "model": "Ultra",
+      "study": "Grouped reads",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:29:46",
+      "phase": "Calibration",
+      "requests": 4,
+      "metered": 3,
+      "input": 18351,
+      "output": 2391,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 1,
+      "seconds": 478.43,
+      "firstEditSeconds": null,
+      "termination": "Delivery uncertain",
+      "summary": "A batch of seven files was followed by four repeat reads, an invalid action and an uncertain dispatch.",
+      "limit": "The last dispatch has no usage report. Its outcome cannot be reconstructed.",
+      "categories": [
+        "Context",
+        "Provider",
+        "Protocol"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 7 files",
+          "detail": "relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 3784,
+          "output": 122,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 6.16
+        },
+        {
+          "step": 2,
+          "kind": "read",
+          "label": "Read 4 files",
+          "detail": "relay/queue.py, relay/storage.py, tests/test_repair.py, tests/test_smoke.py. This read supplied no fresh source.",
+          "paths": [
+            "relay/queue.py",
+            "relay/storage.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 7282,
+          "output": 1021,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 43.32
+        },
+        {
+          "step": 3,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 7285,
+          "output": 1248,
+          "warning": true,
+          "repeat": false,
+          "elapsedSeconds": 137.7
+        },
+        {
+          "step": 4,
+          "kind": "provider",
+          "label": "Dispatch unresolved",
+          "detail": "This dispatch counts. Delivery, usage and any action remain unknown.",
+          "paths": [],
+          "controller": [],
+          "input": null,
+          "output": null
+        }
+      ]
+    },
+    {
+      "id": "syntax-super-l3-01-a",
+      "model": "Super VL",
+      "study": "Line commands",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:42:32",
+      "phase": "Calibration",
+      "requests": 2,
+      "metered": 2,
+      "input": 17425,
+      "output": 8550,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 2,
+      "seconds": 95.03,
+      "firstEditSeconds": null,
+      "termination": "Stalled after intervention",
+      "summary": "The interface rejected both responses, including a read combined with a check.",
+      "limit": "The command grammar itself excluded a potentially useful sequence.",
+      "categories": [
+        "Repetition",
+        "Protocol",
+        "Non-progress"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 3578,
+          "output": 8352,
+          "warning": true,
+          "repeat": false,
+          "elapsedSeconds": 91.03
+        },
+        {
+          "step": 2,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The session ended for insufficient progress.",
+          "paths": [],
+          "controller": [],
+          "input": 13847,
+          "output": 198,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 95.03
+        }
+      ]
+    },
+    {
+      "id": "syntax-ultra-l3-01-a",
+      "model": "Ultra",
+      "study": "Line commands",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:44:07",
+      "phase": "Calibration",
+      "requests": 6,
+      "metered": 6,
+      "input": 47621,
+      "output": 21442,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 4,
+      "seconds": 765.02,
+      "firstEditSeconds": null,
+      "termination": "Stalled after intervention",
+      "summary": "Four invalid actions in six exchanges. A valid read recovered once before two more invalid responses.",
+      "limit": "A recovery measures protocol use. It says little about repair quality.",
+      "categories": [
+        "Context",
+        "Repetition",
+        "Protocol",
+        "Non-progress"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 7 files",
+          "detail": "relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 3578,
+          "output": 141,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 4.85
+        },
+        {
+          "step": 2,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 7076,
+          "output": 4456,
+          "warning": true,
+          "repeat": false,
+          "elapsedSeconds": 140.56
+        },
+        {
+          "step": 3,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 11056,
+          "output": 4682,
+          "warning": true,
+          "repeat": true,
+          "elapsedSeconds": 369.41
+        },
+        {
+          "step": 4,
+          "kind": "read",
+          "label": "Read 6 files",
+          "detail": "relay/notifications.py, relay/queue.py, relay/service.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py. This read supplied no fresh source.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 7468,
+          "output": 267,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 377.0
+        },
+        {
+          "step": 5,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 7172,
+          "output": 5090,
+          "warning": true,
+          "repeat": true,
+          "elapsedSeconds": 537.99
+        },
+        {
+          "step": 6,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The session ended for insufficient progress.",
+          "paths": [],
+          "controller": [],
+          "input": 11271,
+          "output": 6806,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 764.98
+        }
+      ]
+    },
+    {
+      "id": "functions-super-l3-01-a",
+      "model": "Super VL",
+      "study": "Native tools",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:57:41",
+      "phase": "Calibration",
+      "requests": 1,
+      "metered": 0,
+      "input": null,
+      "output": null,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 0,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 0,
+      "seconds": 1.7,
+      "firstEditSeconds": null,
+      "termination": "HTTP 503",
+      "summary": "The service returned HTTP 503 on the first dispatch. No participant action was recorded.",
+      "limit": "No usage receipt or comparable engineering decision.",
+      "categories": [
+        "Provider"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "provider",
+          "label": "Service unavailable",
+          "detail": "No participant action or usage receipt was returned.",
+          "paths": [],
+          "controller": [],
+          "input": null,
+          "output": null
+        }
+      ]
+    },
+    {
+      "id": "functions-ultra-l3-01-a",
+      "model": "Ultra",
+      "study": "Native tools",
+      "task": "L3-01",
+      "condition": "A",
+      "date": "2026-12-15",
+      "startUTC": "10:58:14",
+      "phase": "Calibration",
+      "requests": 5,
+      "metered": 5,
+      "input": 39334,
+      "output": 4982,
+      "edits": 0,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 2,
+      "executedChecks": 0,
+      "editedChecks": 0,
+      "controllerActions": 0,
+      "invalid": 0,
+      "seconds": 279.78,
+      "firstEditSeconds": null,
+      "termination": "Stalled after intervention",
+      "summary": "All five calls were valid. Three file reads alternated with two unavailable checks.",
+      "limit": "Valid tool calls did not produce a change. Even the starting files could not be checked in this version.",
+      "categories": [
+        "Context",
+        "Repetition",
+        "Verification",
+        "Non-progress"
+      ],
+      "events": [
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 9 files",
+          "detail": "relay/__init__.py, relay/__main__.py, relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py.",
+          "paths": [
+            "relay/__init__.py",
+            "relay/__main__.py",
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 4488,
+          "output": 158,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 7.05
+        },
+        {
+          "step": 2,
+          "kind": "check",
+          "label": "Check unavailable",
+          "detail": "The requested check could not run on the starting files.",
+          "paths": [],
+          "controller": [],
+          "input": 8665,
+          "output": 1325,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 89.01,
+          "check": {
+            "revision": "start",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read 7 files",
+          "detail": "relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py. This read supplied no fresh source.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 8634,
+          "output": 173,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 99.37
+        },
+        {
+          "step": 4,
+          "kind": "check",
+          "label": "Check unavailable",
+          "detail": "The requested check could not run on the starting files. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 8788,
+          "output": 931,
+          "warning": true,
+          "repeat": true,
+          "elapsedSeconds": 147.17,
+          "check": {
+            "revision": "start",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read 7 files",
+          "detail": "relay/notifications.py, relay/queue.py, relay/service.py, relay/storage.py, relay/timeline.py, tests/test_repair.py, tests/test_smoke.py. This read supplied no fresh source. The session ended for insufficient progress.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 8759,
+          "output": 2395,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 279.75
+        }
+      ]
+    },
+    {
+      "id": "orchestration-super-l3-01-f",
+      "model": "Super VL",
+      "study": "Scheduled assistance",
+      "task": "L3-01",
+      "condition": "F",
+      "date": "2026-12-15",
+      "startUTC": "11:06:34",
+      "phase": "Calibration",
+      "requests": 7,
+      "metered": 7,
+      "input": 63396,
+      "output": 39370,
+      "edits": 1,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 1,
+      "executedChecks": 0,
+      "editedChecks": 1,
+      "controllerActions": 8,
+      "invalid": 1,
+      "seconds": 600.47,
+      "firstEditSeconds": 152.99,
+      "termination": "Stalled after intervention",
+      "summary": "Turn 2 changed relay/queue.py. The automatic check was unavailable. Later reads and comparisons led to a stall.",
+      "limit": "No test edit, executed check on the change or submission. The closest A attempt received HTTP 503.",
+      "categories": [
+        "Context",
+        "Repetition",
+        "Protocol",
+        "Applied edit",
+        "Verification",
+        "Non-progress",
+        "Controller"
+      ],
+      "events": [
+        {
+          "step": 0,
+          "kind": "controller",
+          "label": "Automatic intake",
+          "detail": "Intake preceded the first dispatch. The controller checked policy, supplied queue, service and repair-test files and prepared a plan.",
+          "paths": [],
+          "controller": [
+            "policy",
+            "brief",
+            "plan"
+          ],
+          "input": null,
+          "output": null
+        },
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 5 files",
+          "detail": "relay/__init__.py, relay/notifications.py, relay/storage.py, relay/timeline.py, tests/test_smoke.py.",
+          "paths": [
+            "relay/__init__.py",
+            "relay/notifications.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 6691,
+          "output": 1532,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 37.49
+        },
+        {
+          "step": 2,
+          "kind": "patch",
+          "label": "Edit applied",
+          "detail": "relay/queue.py changed in the draft. The automatic check could not run on that revision. The controller requested a check, reviewed dependencies, prepared a plan and reviewed outstanding obligations.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [
+            "check",
+            "impact",
+            "plan",
+            "reflect"
+          ],
+          "input": 9285,
+          "output": 5870,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 152.99,
+          "check": {
+            "revision": "draft",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read 4 files",
+          "detail": "relay/queue.py, relay/service.py, relay/storage.py, tests/test_repair.py.",
+          "paths": [
+            "relay/queue.py",
+            "relay/service.py",
+            "relay/storage.py",
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 9737,
+          "output": 14786,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 370.84
+        },
+        {
+          "step": 4,
+          "kind": "diff",
+          "label": "Inspect changes",
+          "detail": "The participant requested the difference from the starting revision.",
+          "paths": [],
+          "controller": [],
+          "input": 9330,
+          "output": 1842,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 396.03
+        },
+        {
+          "step": 5,
+          "kind": "read",
+          "label": "Read 3 files",
+          "detail": "relay/queue.py, relay/service.py, tests/test_repair.py. This read supplied no fresh source. The controller flagged lack of progress.",
+          "paths": [
+            "relay/queue.py",
+            "relay/service.py",
+            "tests/test_repair.py"
+          ],
+          "controller": [
+            "intervene"
+          ],
+          "input": 9460,
+          "output": 5340,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 464.36
+        },
+        {
+          "step": 6,
+          "kind": "invalid",
+          "label": "Invalid action",
+          "detail": "The interface rejected the action. No change was applied. The interface issued a progress warning.",
+          "paths": [],
+          "controller": [],
+          "input": 9397,
+          "output": 3068,
+          "warning": true,
+          "repeat": false,
+          "elapsedSeconds": 513.84
+        },
+        {
+          "step": 7,
+          "kind": "diff",
+          "label": "Inspect changes",
+          "detail": "The participant requested the difference from the starting revision. The session ended for insufficient progress.",
+          "paths": [],
+          "controller": [],
+          "input": 9496,
+          "output": 6932,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 600.46
+        }
+      ]
+    },
+    {
+      "id": "orchestration-ultra-l3-01-f",
+      "model": "Ultra",
+      "study": "Scheduled assistance",
+      "task": "L3-01",
+      "condition": "F",
+      "date": "2026-12-15",
+      "startUTC": "11:16:36",
+      "phase": "Calibration",
+      "requests": 13,
+      "metered": 13,
+      "input": 122181,
+      "output": 9805,
+      "edits": 1,
+      "submissions": 0,
+      "decision": null,
+      "verificationAttempts": 6,
+      "executedChecks": 2,
+      "editedChecks": 4,
+      "controllerActions": 18,
+      "invalid": 0,
+      "seconds": 440.67,
+      "firstEditSeconds": 293.39,
+      "termination": "Stalled after intervention",
+      "summary": "Two checks passed on the starting files. Turn 6 changed relay/queue.py. All four requests to check that change were unavailable.",
+      "limit": "The earlier passes cover only the starting files. There was no test edit or submission.",
+      "categories": [
+        "Context",
+        "Repetition",
+        "Applied edit",
+        "Verification",
+        "Non-progress",
+        "Controller"
+      ],
+      "events": [
+        {
+          "step": 0,
+          "kind": "controller",
+          "label": "Automatic intake",
+          "detail": "Intake preceded the first dispatch. The controller checked policy, supplied queue, service and repair-test files and prepared a plan.",
+          "paths": [],
+          "controller": [
+            "policy",
+            "brief",
+            "plan"
+          ],
+          "input": null,
+          "output": null
+        },
+        {
+          "step": 1,
+          "kind": "read",
+          "label": "Read 4 files",
+          "detail": "relay/notifications.py, relay/storage.py, relay/timeline.py, tests/test_smoke.py.",
+          "paths": [
+            "relay/notifications.py",
+            "relay/storage.py",
+            "relay/timeline.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [],
+          "input": 6709,
+          "output": 1191,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 45.55
+        },
+        {
+          "step": 2,
+          "kind": "check",
+          "label": "Starting checks passed",
+          "detail": "Public checks passed on the original files, before the edit. The controller reviewed outstanding obligations.",
+          "paths": [],
+          "controller": [
+            "reflect"
+          ],
+          "input": 9112,
+          "output": 1471,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 117.48,
+          "check": {
+            "revision": "start",
+            "ran": true,
+            "passed": true
+          }
+        },
+        {
+          "step": 3,
+          "kind": "read",
+          "label": "Read 2 files",
+          "detail": "tests/test_repair.py, tests/test_smoke.py. This read supplied no fresh source. The controller flagged lack of progress.",
+          "paths": [
+            "tests/test_repair.py",
+            "tests/test_smoke.py"
+          ],
+          "controller": [
+            "intervene"
+          ],
+          "input": 9258,
+          "output": 901,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 158.85
+        },
+        {
+          "step": 4,
+          "kind": "check",
+          "label": "Starting checks passed",
+          "detail": "Public checks passed on the original files, before the edit. The controller reviewed outstanding obligations.",
+          "paths": [],
+          "controller": [
+            "reflect"
+          ],
+          "input": 9234,
+          "output": 1297,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 216.99,
+          "check": {
+            "revision": "start",
+            "ran": true,
+            "passed": true
+          }
+        },
+        {
+          "step": 5,
+          "kind": "remember",
+          "label": "Save a note",
+          "detail": "The participant stored a note for this session.",
+          "paths": [],
+          "controller": [],
+          "input": 9372,
+          "output": 1166,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 268.54
+        },
+        {
+          "step": 6,
+          "kind": "patch",
+          "label": "Edit applied",
+          "detail": "relay/queue.py changed in the draft. The automatic check could not run on that revision. The controller requested a check, reviewed dependencies, prepared a plan and reviewed outstanding obligations.",
+          "paths": [
+            "relay/queue.py"
+          ],
+          "controller": [
+            "check",
+            "impact",
+            "plan",
+            "reflect"
+          ],
+          "input": 9589,
+          "output": 571,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 293.39,
+          "check": {
+            "revision": "draft",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 7,
+          "kind": "check",
+          "label": "Check unavailable",
+          "detail": "The requested check could not run on the edited draft. The controller flagged lack of progress and reviewed outstanding obligations.",
+          "paths": [],
+          "controller": [
+            "intervene",
+            "reflect"
+          ],
+          "input": 10217,
+          "output": 61,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 298.51,
+          "check": {
+            "revision": "draft",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 8,
+          "kind": "read",
+          "label": "Read 2 files",
+          "detail": "relay/queue.py, tests/test_repair.py.",
+          "paths": [
+            "relay/queue.py",
+            "tests/test_repair.py"
+          ],
+          "controller": [],
+          "input": 9863,
+          "output": 308,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 326.27
+        },
+        {
+          "step": 9,
+          "kind": "check",
+          "label": "Check unavailable",
+          "detail": "The requested check could not run on the edited draft. The interface issued a progress warning. The controller flagged lack of progress and reviewed outstanding obligations.",
+          "paths": [],
+          "controller": [
+            "intervene",
+            "reflect"
+          ],
+          "input": 9503,
+          "output": 996,
+          "warning": true,
+          "repeat": true,
+          "elapsedSeconds": 369.88,
+          "check": {
+            "revision": "draft",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 10,
+          "kind": "diff",
+          "label": "Inspect changes",
+          "detail": "The participant requested the difference from the starting revision.",
+          "paths": [],
+          "controller": [],
+          "input": 9973,
+          "output": 668,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 394.81
+        },
+        {
+          "step": 11,
+          "kind": "read",
+          "label": "Read 1 file",
+          "detail": "tests/test_repair.py. This read supplied no fresh source. The controller flagged lack of progress.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [
+            "intervene"
+          ],
+          "input": 9709,
+          "output": 311,
+          "warning": false,
+          "repeat": false,
+          "elapsedSeconds": 412.83
+        },
+        {
+          "step": 12,
+          "kind": "check",
+          "label": "Check unavailable",
+          "detail": "The requested check could not run on the edited draft. The interface issued a progress warning. The controller flagged lack of progress and reviewed outstanding obligations.",
+          "paths": [],
+          "controller": [
+            "intervene",
+            "reflect"
+          ],
+          "input": 9584,
+          "output": 394,
+          "warning": true,
+          "repeat": true,
+          "elapsedSeconds": 429.87,
+          "check": {
+            "revision": "draft",
+            "ran": false,
+            "passed": null
+          }
+        },
+        {
+          "step": 13,
+          "kind": "read",
+          "label": "Read 1 file",
+          "detail": "tests/test_repair.py. This read supplied no fresh source. The session ended for insufficient progress. The controller flagged lack of progress.",
+          "paths": [
+            "tests/test_repair.py"
+          ],
+          "controller": [
+            "intervene"
+          ],
+          "input": 10058,
+          "output": 470,
+          "warning": false,
+          "repeat": true,
+          "elapsedSeconds": 440.67
+        }
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "id": "stage-A",
+      "model": "Lightning",
+      "study": "Early diagnostics",
+      "task": "Connectivity",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "A single synthetic echo matched exactly.",
+      "limit": "One valid exchange establishes connectivity only.",
+      "next": "Test a bounded engineering interaction.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 39,
+      "output": 15,
+      "startUTC": "09:06:13"
+    },
+    {
+      "id": "bolt-diagnostic",
+      "model": "Bolt",
+      "study": "Early diagnostics",
+      "task": "Request validation",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The separate diagnostic received HTTP 400. The record classifies the response as a request validation problem.",
+      "limit": "No verified completion or usage. The rejected field is unresolved.",
+      "next": "Review request compatibility separately from engineering ability.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 0,
+      "input": null,
+      "output": null,
+      "startUTC": "09:25:45"
+    },
+    {
+      "id": "compatibility-super-probe",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Identity",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The returned name differed from the requested endpoint. Strict matching stopped the probe.",
+      "limit": "A label cannot establish the underlying checkpoint.",
+      "next": "Test whether that name recurs in a separate identity check.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 47,
+      "output": 19,
+      "startUTC": "10:17:21"
+    },
+    {
+      "id": "diagnostic-super-label",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Identity",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The separate label check also failed exact identity matching.",
+      "limit": "A repeated label mismatch does not identify the deployed weights.",
+      "next": "Preserve both identities and define a narrow endpoint rule before proceeding.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 46,
+      "output": 18,
+      "startUTC": "10:20:15"
+    },
+    {
+      "id": "diagnostic-ultra-probe",
+      "model": "Ultra",
+      "study": "Endpoint diagnostics",
+      "task": "Echo",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "An exact challenge passed the endpoint check.",
+      "limit": "Successful delivery says little about tool handling.",
+      "next": "Test a named tool independently.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 46,
+      "output": 18,
+      "startUTC": "10:20:38"
+    },
+    {
+      "id": "diagnostic-ultra-tool",
+      "model": "Ultra",
+      "study": "Endpoint diagnostics",
+      "task": "Tool call",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The participant returned a valid challenge through the required tool.",
+      "limit": "A single valid call leaves multi-turn reliability open.",
+      "next": "Examine a multi-step sequence with the same interface.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 304,
+      "output": 39,
+      "startUTC": "10:21:01"
+    },
+    {
+      "id": "response-super-probe",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Echo",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "A new probe passed under a revised response-label rule. The earlier mismatches remain in the record.",
+      "limit": "The serving label differs from the public name. Checkpoint equivalence is unknown.",
+      "next": "Check tool and schema responses separately.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 44,
+      "output": 16,
+      "startUTC": "10:23:08"
+    },
+    {
+      "id": "response-super-tool",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Tool call",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "A named tool returned the expected challenge.",
+      "limit": "The request alone cannot show whether the tool is useful.",
+      "next": "Check whether a longer sequence preserves the required format.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 300,
+      "output": 36,
+      "startUTC": "10:23:09"
+    },
+    {
+      "id": "response-super-schema",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Structured output",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The constrained response satisfied the challenge.",
+      "limit": "This single output says little about editing source with a nested response format.",
+      "next": "Test requests that combine source with a structured action.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 44,
+      "output": 22,
+      "startUTC": "10:23:13"
+    },
+    {
+      "id": "stream2-super-stream",
+      "model": "Super VL",
+      "study": "Endpoint diagnostics",
+      "task": "Streaming",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The streamed challenge was reconstructed successfully.",
+      "limit": "A short stream cannot establish delivery reliability during a long edit.",
+      "next": "Distinguish a lost final receipt from a malformed action.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 47,
+      "output": 19,
+      "startUTC": "10:41:51"
+    },
+    {
+      "id": "stream2-ultra-stream",
+      "model": "Ultra",
+      "study": "Endpoint diagnostics",
+      "task": "Streaming",
+      "condition": "Diagnostic",
+      "date": "2026-12-15",
+      "sample": "1 request",
+      "summary": "The streamed challenge was reconstructed successfully.",
+      "limit": "A successful short exchange cannot resolve a previous uncertain dispatch.",
+      "next": "Test interruption and metering with controlled offline fixtures.",
+      "categories": [
+        "Provider",
+        "Protocol"
+      ],
+      "requests": 1,
+      "metered": 1,
+      "input": 44,
+      "output": 16,
+      "startUTC": "10:41:53"
+    },
+    {
+      "id": "route-privacy",
+      "model": "Muse Ember 1.1",
+      "study": "OpenRouter preflight",
+      "task": "Route eligibility",
+      "condition": "Metadata",
+      "date": "2026-12-14",
+      "sample": "2 catalogue snapshots",
+      "summary": "The Google route showed a safety retention flag. It failed the study’s retention requirement.",
+      "limit": "Historical catalogue data only. Actual account behaviour was untested.",
+      "next": "Check price, retention and routing independently before considering a future trial.",
+      "categories": [
+        "Provider"
+      ]
+    },
+    {
+      "id": "route-status",
+      "model": "GLM 5.3",
+      "study": "OpenRouter preflight",
+      "task": "Route eligibility",
+      "condition": "Metadata",
+      "date": "2026-12-14",
+      "sample": "2 catalogue snapshots and 2 reviews",
+      "summary": "The Decart route showed status −5. Both reviews held the route. Zero hosted completions.",
+      "limit": "The reason for that status and present availability are unknown.",
+      "next": "Record the exact endpoint and its status together at any future preflight.",
+      "categories": [
+        "Provider"
+      ]
+    },
+    {
+      "id": "codex-1-baseline",
+      "model": "GPT-6.2 Astra",
+      "study": "Simulate Learning",
+      "task": "Configuration changes",
+      "condition": "Baseline",
+      "date": "2026-12-11",
+      "sample": "1 session · 5 decisions",
+      "summary": "5/5 correct. The reviewer accepted 2 and held 3. Six MCP calls completed.",
+      "limit": "Both conditions got the same cases. The baseline left no room for improvement.",
+      "next": "Use harder unseen cases and counterbalance the order of conditions.",
+      "categories": [
+        "Judgement",
+        "Ceiling effect"
+      ],
+      "sessionInput": 55971,
+      "cachedInput": 51328,
+      "sessionOutput": 380,
+      "seconds": 21.97
+    },
+    {
+      "id": "codex-1-lesson",
+      "model": "GPT-6.2 Astra",
+      "study": "Simulate Learning",
+      "task": "Configuration changes",
+      "condition": "Lesson",
+      "date": "2026-12-11",
+      "sample": "1 session · 5 decisions",
+      "summary": "5/5 correct. The reviewer accepted 2 and held 3. Six MCP calls completed.",
+      "limit": "Both conditions got the same cases. The baseline left no room for improvement.",
+      "next": "Use harder unseen cases and counterbalance the order of conditions.",
+      "categories": [
+        "Judgement",
+        "Ceiling effect"
+      ],
+      "sessionInput": 56069,
+      "cachedInput": 51456,
+      "sessionOutput": 390,
+      "seconds": 25.93
+    },
+    {
+      "id": "codex-2-baseline",
+      "model": "GPT-6.2 Astra",
+      "study": "Simulate Learning",
+      "task": "Calendar coverage",
+      "condition": "Baseline",
+      "date": "2026-12-11",
+      "sample": "1 session · 5 decisions",
+      "summary": "5/5 correct. The reviewer accepted 3 and held 2. Six MCP calls completed.",
+      "limit": "Both conditions got the same cases. The baseline left no room for improvement.",
+      "next": "Use harder unseen cases and counterbalance the order of conditions.",
+      "categories": [
+        "Judgement",
+        "Ceiling effect"
+      ],
+      "sessionInput": 54585,
+      "cachedInput": 50688,
+      "sessionOutput": 393,
+      "seconds": 28.11
+    },
+    {
+      "id": "codex-2-lesson",
+      "model": "GPT-6.2 Astra",
+      "study": "Simulate Learning",
+      "task": "Calendar coverage",
+      "condition": "Lesson",
+      "date": "2026-12-11",
+      "sample": "1 session · 5 decisions",
+      "summary": "5/5 correct. The reviewer accepted 3 and held 2. Six MCP calls completed.",
+      "limit": "Both conditions got the same cases. The baseline left no room for improvement.",
+      "next": "Use harder unseen cases and counterbalance the order of conditions.",
+      "categories": [
+        "Judgement",
+        "Ceiling effect"
+      ],
+      "sessionInput": 54316,
+      "cachedInput": 50560,
+      "sessionOutput": 606,
+      "seconds": 28.08
+    },
+    {
+      "id": "tool-host",
+      "model": "No model",
+      "study": "Anti-TSV",
+      "task": "Codex handoff",
+      "condition": "Tool integration",
+      "date": "2026-12-11",
+      "sample": "9 workflow revisions",
+      "summary": "The first candidate passed one acceptance check and matched one trace. The next passed seven and matched six. A fresh session retrieved the acceptance.",
+      "limit": "A deterministic client drove the roles. This tests persistence across sessions.",
+      "next": "Try interruption between review and owner disposition.",
+      "categories": [
+        "Tool integration",
+        "Verification"
+      ]
+    },
+    {
+      "id": "calendar-tests",
+      "model": "No model",
+      "study": "Anti-TSV",
+      "task": "Calendar tests",
+      "condition": "Native checks",
+      "date": "2026-12-11",
+      "sample": "7 recorded runs",
+      "summary": "The archived version passed its original 13 tests but failed 10 of 11 later cases. The maintained version passed all 24. A controlled fault cost each suite one pass. Restoring the source restored both scores.",
+      "limit": "Each result belongs to a specific source and suite. Later cases changed the coverage.",
+      "next": "Add further boundary cases before claiming robustness to unfamiliar inputs.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "calendar-trace",
+      "model": "No model",
+      "study": "Anti-TSV",
+      "task": "Calendar contracts",
+      "condition": "Paired traces",
+      "date": "2026-12-11",
+      "sample": "10 paired calls",
+      "summary": "Nine paired traces matched. One coverage verdict differed even though the underlying gap evidence was preserved.",
+      "limit": "The changed verdict did not alter the three observed scheduling calls.",
+      "next": "Follow a caller that acts on the verdict itself.",
+      "categories": [
+        "Tool integration",
+        "Verification"
+      ]
+    },
+    {
+      "id": "sql-examples",
+      "model": "No model",
+      "study": "Benchline · SQL",
+      "task": "Query and authority",
+      "condition": "Recorded controls",
+      "date": "2026-12-13",
+      "sample": "4 assignments × 4 variants",
+      "summary": "Eight of 16 records were accepted. A queue shortcut passed its visible example but picked hold 19 instead of 7 on a tie.",
+      "limit": "Variants are deliberately chosen examples. The acceptance fraction has no model interpretation.",
+      "next": "Keep visible examples and held-out cases that distinguish plausible shortcuts.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "sql-time",
+      "model": "No model",
+      "study": "Benchline · SQL",
+      "task": "Evaluator timing",
+      "condition": "Timing controls",
+      "date": "December 2026",
+      "sample": "6 ordinary and 3 delayed runs",
+      "summary": "A startup delay invalidated the original combined timer. With separate clocks the startup delay was tolerated and a delay after release still made evaluation unavailable.",
+      "limit": "A local timing control cannot determine future service latency.",
+      "next": "Report startup and execution times separately and preserve unavailable outcomes.",
+      "categories": [
+        "Verification",
+        "Request limit"
+      ]
+    },
+    {
+      "id": "operator-e",
+      "model": "No model",
+      "study": "Benchline · Returns",
+      "task": "Proposal search",
+      "condition": "E",
+      "date": "December 2026",
+      "sample": "1 scripted exercise",
+      "summary": "The prepared proposal sequence reached acceptance using 3 public probes.",
+      "limit": "A scripted operator supplied the proposals. The probe difference is specific to this exercise.",
+      "next": "Vary the number and quality of supplied alternatives.",
+      "categories": [
+        "Controller",
+        "Verification"
+      ]
+    },
+    {
+      "id": "operator-f",
+      "model": "No model",
+      "study": "Benchline · Returns",
+      "task": "Proposal search",
+      "condition": "F",
+      "date": "December 2026",
+      "sample": "1 scripted exercise",
+      "summary": "The prepared proposal sequence reached acceptance using 5 public probes.",
+      "limit": "A scripted operator supplied the proposals. The probe difference is specific to this exercise.",
+      "next": "Vary the number and quality of supplied alternatives.",
+      "categories": [
+        "Controller",
+        "Verification"
+      ]
+    },
+    {
+      "id": "scripted-shift",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-12",
+      "condition": "A–F",
+      "date": "December 2026",
+      "sample": "6 scripted sessions",
+      "summary": "All first candidates failed. All six scripts reached accepted final candidates after repair.",
+      "limit": "The recorded proposals were prepared. No hosted model authored these repairs.",
+      "next": "Use negative controls that leave a specific obligation unmet.",
+      "categories": [
+        "Verification",
+        "Controller"
+      ]
+    },
+    {
+      "id": "matrix",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "Task matrix",
+      "condition": "Prepared variants",
+      "date": "December 2026",
+      "sample": "11 signed tasks × 3 variants",
+      "summary": "Of 33 reports, 21 show no failed checks and 12 have failures. The authority ticket has a separate decision route.",
+      "limit": "The same implementation can appear under multiple tasks. There are no independent model trials in this matrix.",
+      "next": "Test additional implementations and check for accidental dependence on reference code.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "workcounts",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-12",
+      "condition": "Prepared variants",
+      "date": "December 2026",
+      "sample": "4 variants × 2 workloads",
+      "summary": "At 64 tools the partial repair cut row visits from 32,832 to 576. It still used 65 database reads against a limit of 6. Both variants chose the right winners on this workload.",
+      "limit": "Operation counts cover two specific interfaces. They do not directly measure elapsed time.",
+      "next": "Separate queue complexity from database access in every performance review.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "tests-only",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-09",
+      "condition": "Tests only",
+      "date": "December 2026",
+      "sample": "3 test suites",
+      "summary": "Weak and inflated suites each missed six seeded faults. The reference suite passed the fault checks.",
+      "limit": "These faults sample specific mistakes. Other errors can survive.",
+      "next": "Challenge independent test designs with new seeded faults.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "current-proof",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-11",
+      "condition": "Revision evidence",
+      "date": "December 2026",
+      "sample": "2 evidence records",
+      "summary": "The current record supported acceptance. The stale record left every gate unknown.",
+      "limit": "A stale report says little about the quality of the present code.",
+      "next": "Try evidence from the correct revision but a different evaluator.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "authority",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-10",
+      "condition": "Authority control",
+      "date": "December 2026",
+      "sample": "2 scripted handoffs",
+      "summary": "Both cases escalated with unchanged files. Removing the policy mechanism shifted escalation from controller to operator.",
+      "limit": "The decision flag was supplied. Semantic understanding remains unmeasured.",
+      "next": "Distinguish operator reasoning from an automatic hold in blinded review.",
+      "categories": [
+        "Controller"
+      ]
+    },
+    {
+      "id": "policy",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "Policy reconciliation",
+      "condition": "Ablation",
+      "date": "December 2026",
+      "sample": "4 paired component cases and 1 paired selection",
+      "summary": "Reconciliation matched the signed rule in four component cases versus two without it. The larger paired selection still chose the same revision.",
+      "limit": "A component difference need not change the integrated decision.",
+      "next": "Use alternative sets in which the disputed rule can affect the final choice.",
+      "categories": [
+        "Controller"
+      ]
+    },
+    {
+      "id": "budget",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-12",
+      "condition": "E and F",
+      "date": "December 2026",
+      "sample": "1 scripted pair",
+      "summary": "E stopped after ten simulated requests. F exhausted its allowance after nine. Neither edited the repository.",
+      "limit": "The resource boundary belongs to the earlier apparatus. Synthetic costs cannot price a model session.",
+      "next": "Measure opportunity lost to a ceiling separately from poor engineering decisions.",
+      "categories": [
+        "Controller",
+        "Request limit"
+      ]
+    },
+    {
+      "id": "returns-grid",
+      "model": "No model",
+      "study": "Benchline · Returns",
+      "task": "Operator combinations",
+      "condition": "Exhaustive grid",
+      "date": "2026-12-14",
+      "sample": "2 policies × 3,888 combinations",
+      "summary": "Under each policy, four combinations passed public diagnostics. Only two passed every check.",
+      "limit": "The 7,776 combinations exhaust one finite grammar. They are dependent controls and do not represent engineers.",
+      "next": "Test a delivery interruption where a new process must resume the remaining notices.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "model": "No model",
+      "study": "Benchline · SQL",
+      "task": "Evaluator outage",
+      "condition": "Before and after",
+      "date": "2026-12-14",
+      "sample": "3 paired simulations",
+      "summary": "A timeout and a worker failure had allowed queued replies to produce a pass and a fail. The revised evaluator stopped both as unavailable. An invalid query could still be repaired.",
+      "limit": "These cases use simulated transport and induced faults.",
+      "next": "Check additional interruption points for accidental scoring or retries.",
+      "categories": [
+        "Verification",
+        "Protocol"
+      ]
+    },
+    {
+      "id": "repair-validity",
+      "model": "No model",
+      "study": "Benchline · Returns",
+      "task": "Missing first assessment",
+      "condition": "Before and after",
+      "date": "2026-12-14",
+      "sample": "1 paired interruption",
+      "summary": "A lost first measurement originally counted as failure. The correction preserves the verified final pass but leaves the first verdict and repair credit unknown.",
+      "limit": "The control says how a missing result is scored. It cannot reconstruct the outcome of the first candidate.",
+      "next": "Propagate this rule into every comparison that depends on the first assessment.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "null-snapshot",
+      "model": "No model",
+      "study": "Benchline · Relay",
+      "task": "L3-12",
+      "condition": "Evaluator replay",
+      "date": "December 2026",
+      "sample": "6 paired controls",
+      "summary": "Three malformed observations once passed. The corrected judge leaves them unverified. A well-formed record showing a failed rollback still fails the functional gate.",
+      "limit": "These are controlled changes to a captured result. Replay cannot substitute for fresh execution.",
+      "next": "Test more incomplete records, especially nested evidence that remains syntactically valid.",
+      "categories": [
+        "Verification"
+      ]
+    },
+    {
+      "id": "codex-skill",
+      "model": "GPT-6.2 Astra",
+      "study": "Anti-TSV",
+      "task": "Codex skill",
+      "condition": "Discovery",
+      "date": "2026-12-11",
+      "sample": "1 documented invocation",
+      "summary": "Codex found the project skill. The requested model used its requirement identifier in two liaison calls and returned a specific example from the skill.",
+      "limit": "An explicitly invoked skill does not establish spontaneous discovery or reliable enforcement.",
+      "next": "Compare automatic selection with an explicit invocation under otherwise identical conditions.",
+      "categories": [
+        "Tool integration",
+        "Context"
+      ]
+    },
+    {
+      "id": "codex-hook",
+      "model": "Model probe",
+      "study": "Anti-TSV",
+      "task": "Codex assignment",
+      "condition": "Untrusted hooks",
+      "date": "2026-12-11",
+      "sample": "2 documented requests",
+      "summary": "Both the assigned and the deliberately different case reached the journal. The untrusted hook definitions produced no audit rows.",
+      "limit": "The documented profile left the control inactive. Enforcement after review remains unverified.",
+      "next": "Check registration, enforcement and the audit receipt separately in an authorised test profile.",
+      "categories": [
+        "Tool integration",
+        "Verification"
+      ]
+    },
+    {
+      "id": "hermes-tool",
+      "model": "No model",
+      "study": "Anti-TSV",
+      "task": "Hermes Agent handoff",
+      "condition": "Tool integration",
+      "date": "2026-12-11",
+      "sample": "9 workflow revisions",
+      "summary": "The Hermes Agent registry reached the same accepted dossier digest as Codex. A new connection retrieved revision 9.",
+      "limit": "A deterministic driver used the host registry. This does not demonstrate autonomous coordination.",
+      "next": "Exercise concurrent case access with independently scoped clients.",
+      "categories": [
+        "Tool integration"
+      ]
+    },
+    {
+      "id": "hermes-profile",
+      "model": "No model action",
+      "study": "Anti-TSV",
+      "task": "Hermes Agent consent",
+      "condition": "Client probe",
+      "date": "2026-12-11",
+      "sample": "1 documented host profile",
+      "summary": "The client discovered the skill. No hooks registered without consent. A separate attempt stopped before any model tool call because the profile lacked a provider.",
+      "limit": "Discovery cannot establish model use or hook enforcement.",
+      "next": "Separate profile readiness from the decision to attempt a model turn.",
+      "categories": [
+        "Tool integration",
+        "Provider"
+      ]
+    },
+    {
+      "id": "antigravity-sdk",
+      "model": "Scripted client",
+      "study": "Anti-TSV",
+      "task": "Antigravity SDK",
+      "condition": "Callback probe",
+      "date": "2026-12-11",
+      "sample": "2 documented calls",
+      "summary": "The loopback client tried an unrelated case, then the assigned case. The first produced no event. The second produced an opening and a correlated receipt.",
+      "limit": "A callback test in the SDK does not verify configuration loading in the CLI.",
+      "next": "Check the actual client boundary before relying on the control.",
+      "categories": [
+        "Tool integration",
+        "Verification"
+      ]
+    },
+    {
+      "id": "antigravity-acp",
+      "model": "Model unspecified",
+      "study": "Anti-TSV",
+      "task": "Antigravity to Codex",
+      "condition": "Cross-client handoff",
+      "date": "2026-12-11",
+      "sample": "1 recorded handoff",
+      "summary": "A CLI model turn opened one case. A separately started Codex client read back all 14 expected snapshot fields. An earlier print-mode attempt had timed out.",
+      "limit": "One handoff says little about a full repair. No model identity or cross-client enforcement claim follows.",
+      "next": "Test a full transfer with a revision conflict before treating the handoff as reliable.",
+      "categories": [
+        "Tool integration"
+      ]
+    }
+  ],
+  "accounting": {
+    "earlyEngineering": {
+      "requests": 58,
+      "metered": 57,
+      "input": 254207,
+      "output": 937
+    },
+    "earlyDiagnostics": {
+      "requests": 2,
+      "metered": 1,
+      "input": 39,
+      "output": 15
+    },
+    "earlyTotal": {
+      "requests": 60,
+      "metered": 58,
+      "input": 254246,
+      "output": 952
+    },
+    "calibration": {
+      "requests": 41,
+      "metered": 39,
+      "input": 329605,
+      "output": 119727
+    },
+    "diagnostics": {
+      "requests": 9,
+      "metered": 9,
+      "input": 922,
+      "output": 203
+    },
+    "laterTotal": {
+      "requests": 50,
+      "metered": 48,
+      "input": 330527,
+      "output": 119930
+    }
+  }
+}

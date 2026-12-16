@@ -1,0 +1,448 @@
+{
+  "loops": [
+    {
+      "id": "govern",
+      "label": "MAPE-K",
+      "title": "May the investigation proceed?",
+      "input": "A pickup receipt exists, yet its event is still pending. The exercise allows a disposable desk database and a bounded number of attempts.",
+      "decision": "Monitor resources and authority. Analyse breaches, plan a pause or permit work, then enforce that choice against shared limits.",
+      "action": "Allow a local recovery exercise. Keep the real notification channel out of scope. Check the remaining budget before each new attempt.",
+      "stop": "Suspend work on a breach. Preserve the last confirmed result and unresolved checks for a human decision.",
+      "risk": "Delayed usage reports can arrive after another expensive attempt starts.",
+      "measure": "Count actions started after a stop condition and useful work lost on resumption.",
+      "next": [
+        "intent"
+      ],
+      "name": "Monitor, analyse, plan and execute over shared knowledge",
+      "output": "Send authority and the remaining allowance to BDI. Return usage and the reason for a pause to the owner."
+    },
+    {
+      "id": "intent",
+      "label": "BDI",
+      "title": "Which promise must survive?",
+      "input": "Belief from the case record — the receipt survived, the acknowledgement did not. The desk wants one durable notice for the allocation.",
+      "decision": "Commit to safe recovery while preserving the existing three-field consumer. Decline an unrelated change to queue order.",
+      "action": "Give the planner one intention. Finish delivery after a restart, without losing the notice or creating another receipt.",
+      "stop": "Reconsider the intention if the desk changes the definition of a notice. Ask the owner to settle conflicting requirements.",
+      "risk": "An intention can preserve a mistaken assumption just as effectively as a valid constraint.",
+      "measure": "Compare unrelated actions prevented with necessary actions blocked after new evidence arrives.",
+      "next": [
+        "plan",
+        "govern"
+      ],
+      "name": "Beliefs, desires and intentions",
+      "output": "Send the active promise and the excluded work to PEV. Return conflicting evidence to the governor."
+    },
+    {
+      "id": "plan",
+      "label": "PEV",
+      "title": "What evidence unlocks the next task?",
+      "input": "The recovery requirement, the public delivery call and the order in which receipt and acknowledgement become durable.",
+      "decision": "Plan a failure at the exact gap. Require proof that the receipt survived a reconnect before testing the retry.",
+      "action": "Create a two-event example. Interrupt after the first receipt, reopen, retry and inspect both receipts and both sent flags. Repeat delivery.",
+      "stop": "Close this task only with the expected state at each boundary. Replan or escalate if the failure cannot be reproduced.",
+      "risk": "A final count alone could hide an interruption that never occurred.",
+      "measure": "Count tasks closed without their prerequisite evidence and faults detected by intermediate checks.",
+      "next": [
+        "search",
+        "govern"
+      ],
+      "name": "Plan, execute, verify",
+      "output": "Give search a ready task with a testable stopping rule. Return the state of each prerequisite to the owner of the intention."
+    },
+    {
+      "id": "search",
+      "label": "LATS / MCTS",
+      "title": "Which alternative earns another trial?",
+      "input": "Two candidates for the same recovery case. One remembers seen tools in memory. The other consults a durable receipt keyed to this return cycle.",
+      "decision": "Compare alternatives on identical starting data. An in-process retry cannot distinguish them. A restart can.",
+      "action": "Send the memory-only candidate through a reconnect first. Keep the durable candidate available if the first branch fails.",
+      "stop": "Return a passing candidate for wider review. On branch exhaustion, ask the planner to revise the task.",
+      "risk": "A reward for speed may select a fast branch that silently loses a notice.",
+      "measure": "Track distinct failures exposed per branch and additional verification cost per accepted change.",
+      "next": [
+        "act",
+        "plan"
+      ],
+      "name": "Language Agent Tree Search and Monte Carlo tree search",
+      "output": "Send one candidate and the test that separates it from the others to the action layer. Return rejected alternatives and their evidence to the planner."
+    },
+    {
+      "id": "act",
+      "label": "OODA / ReAct",
+      "title": "What did the last action actually change?",
+      "input": "A selected candidate and permission to exercise the synthetic delivery call. The pending flag alone cannot establish receipt state.",
+      "decision": "Observe the stored rows, orient against the contract and choose the smallest action that could distinguish the two designs.",
+      "action": "In this scripted case, reopen the desk and retry. The memory-only design attempts to write the first receipt again. Record the attempted write and the delivery outcome separately.",
+      "stop": "Yield the observation to verification before changing anything else. Pause if the required operation is unavailable.",
+      "risk": "An attempted duplicate write may be rejected. It does not establish that two receipts were stored.",
+      "measure": "Count actions that distinguish hypotheses, repeat reads and unexpected effects.",
+      "next": [
+        "reflect",
+        "govern"
+      ],
+      "name": "Observe, orient, decide, act and ReAct’s reasoning with action",
+      "output": "Return the attempted write, the actual row and the remaining pending event to reflection. Keep unavailable observations explicit."
+    },
+    {
+      "id": "reflect",
+      "label": "Reflexion / PRAR",
+      "title": "What should change on the next attempt?",
+      "input": "After reopening, a second insert for the first tool encounters a uniqueness conflict and delivery stops before the next notice. This is a scripted failure.",
+      "decision": "The receipt survived while local memory vanished. Test whether the existing receipt matches the event before treating a retry as complete.",
+      "action": "Return this diagnosis for a bounded repair. Preserve the failed case. A different receipt for the same tool requires investigation.",
+      "stop": "Send the third counted failure back to branch search. Send a successful repair to the plan for full checks. Escalate uncertainty before that limit when necessary.",
+      "risk": "The prototype counts by target path. Different failures on one path may use up the same allowance.",
+      "measure": "Track repeated failures, mistaken escalations and repairs that survive an independent replay.",
+      "next": [
+        "act",
+        "search",
+        "plan"
+      ],
+      "name": "Reflexion and the perceive, reason, act, reflect cycle",
+      "output": "Return a correction to action, failed branches to search and evidence of recovery to the plan."
+    }
+  ],
+  "team": [
+    {
+      "id": "owner",
+      "label": "Owner",
+      "title": "Define the promise to the desk",
+      "input": "A librarian sees a saved pickup notice and a pending event after an interruption. The team needs a precise meaning of delivery.",
+      "decision": "The human owner accepts one durable receipt per allocation within the simulated desk. A real message reaching a reader is outside this exercise.",
+      "action": "Give the sprint lead a recovery requirement and retain the decision on scope and release.",
+      "stop": "Resolve any request to change the public consumer or claim delivery to a real device.",
+      "risk": "Two teams could use the word “sent” for different outcomes.",
+      "measure": "Ask each specialist which observable fact would satisfy the promise.",
+      "next": [
+        "lead"
+      ],
+      "name": "Business policy and release authority",
+      "output": "The lead receives a signed recovery rule, a deadline and the limits of the exercise."
+    },
+    {
+      "id": "lead",
+      "label": "Sprint lead",
+      "title": "Assign work without losing accountability",
+      "input": "The owner’s decision, the current revision and the list of available specialists.",
+      "decision": "Assign interface analysis and failure-case design independently. Reserve one writer for delivery code.",
+      "action": "Give the architect the consumer contract and quality assurance the interruption case. Require both to identify the same revision.",
+      "stop": "Hold implementation if the two contracts conflict. Return a change of business meaning to the owner.",
+      "risk": "Sending a message does not show that a worker accepted responsibility.",
+      "measure": "Check for unclaimed tasks, overlapping write access and missing returns.",
+      "next": [
+        "architect",
+        "quality",
+        "owner"
+      ],
+      "name": "Scope and coordination",
+      "output": "The architect and quality specialist receive the same revision, separate tasks and a named recipient for their findings."
+    },
+    {
+      "id": "architect",
+      "label": "Architect",
+      "title": "Keep delivery state out of the display",
+      "input": "The existing display takes three integers. The database also needs a sent flag. Only one return cycle per tool is modelled.",
+      "decision": "Specify the boundary between the storage record and the public event. Recommend using durable identity to recognise a retry.",
+      "action": "Give development an example with tool 8, hold 21 and member 5. The display receives those three values. Storage owns the acknowledgement.",
+      "stop": "Send a proposal for multiple return cycles back to the lead. It changes the identity rule.",
+      "risk": "A key that works for one cycle can suppress the next legitimate notice.",
+      "measure": "Check that the unchanged consumer accepts the public event and never receives storage metadata.",
+      "next": [
+        "developer",
+        "lead"
+      ],
+      "name": "Dependency boundaries and contracts",
+      "output": "Development receives the public tuple and the rule for identifying a retry. The lead receives any unresolved contract change."
+    },
+    {
+      "id": "developer",
+      "label": "Developer",
+      "title": "Provide a reviewable recovery change",
+      "input": "The interface decision, the interruption example and the permitted delivery module.",
+      "decision": "Choose a narrow implementation. Recognise an existing matching receipt and preserve the next pending tool.",
+      "action": "Return the candidate revision and a regression case to quality assurance. Describe exactly what happens between the receipt and the sent flag.",
+      "stop": "Escalate a conflicting receipt. Do not silently overwrite it or broaden the consumer contract.",
+      "risk": "Ignoring every duplicate-key error can hide a different member’s receipt.",
+      "measure": "Inspect the candidate diff and the before-and-after state for two pending events.",
+      "next": [
+        "quality",
+        "architect"
+      ],
+      "name": "Implementation and regression tests",
+      "output": "Quality receives the candidate identifier, exact edits and the failing example. Architecture receives any conflict in the receipt identity."
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "title": "Reproduce the interruption independently",
+      "input": "The agreed rule and an untouched starting fixture. Before a candidate exists, prepare the expected states. Once it arrives, check that revision.",
+      "decision": "Compare delivery without interruption against delivery after reopening. Inspect the intermediate state as well as the final result.",
+      "action": "In this example the first receipt survives, but the retry aborts and the second tool is missing. Return the case to development with the failing revision.",
+      "stop": "Withhold a pass until both events finish exactly once at the receipt boundary and another call changes nothing.",
+      "risk": "A mock that survives a restart may conceal the loss of process memory.",
+      "measure": "Record distinct receipt identities, pending events and the unchanged consumer output.",
+      "next": [
+        "developer",
+        "review"
+      ],
+      "name": "Independent reproduction",
+      "output": "Return a failed replay with the exact stored rows to development, or send a revision-matched result to review."
+    },
+    {
+      "id": "review",
+      "label": "Reviewer",
+      "title": "Challenge the evidence on the actual change",
+      "input": "A revised candidate, the original defect, the quality report and the contributor’s change list.",
+      "decision": "Check whether the report covers the revised candidate and whether the test detects the original defect.",
+      "action": "The attached report still refers to the previous revision. Request a fresh check. Forward only a revision-matched recommendation to release.",
+      "stop": "Return stale evidence to quality assurance. Send a change in the promise back through the lead.",
+      "risk": "Two agents may agree because both copied the same mistaken expected result.",
+      "measure": "Track defects independently reproduced and claims supported only by earlier revisions.",
+      "next": [
+        "quality",
+        "release",
+        "lead"
+      ],
+      "name": "Evidence and integration review",
+      "output": "Request a fresh run from quality. Send verified evidence to release, or an unresolved scope question to the lead."
+    },
+    {
+      "id": "release",
+      "label": "Release",
+      "title": "State what the team can defend",
+      "input": "The review recommendation, release criteria, unresolved evidence and the exact candidate proposed for delivery.",
+      "decision": "Prepare a hold when verification is missing. The human owner retains the decision to release.",
+      "action": "Return the missing check and its owner to the sprint lead. When evidence is complete, send the scoped recommendation to the owner.",
+      "stop": "End the exercise with a recommendation. No deployment, publication or notification occurs.",
+      "risk": "A locally correct retry says nothing about an external messaging service.",
+      "measure": "Check whether a new reviewer can identify the decision, residual risk and evidence for this revision.",
+      "next": [
+        "owner",
+        "lead"
+      ],
+      "name": "Release recommendation",
+      "output": "Send the recommendation and any remaining uncertainty to the owner. Give the lead an accountable person for each missing check."
+    }
+  ],
+  "loopCases": [
+    {
+      "title": "A local edit fails",
+      "signal": "A retry inserts a duplicate receipt. The agreed key is sound. This is the first failure on this path.",
+      "consequence": "Replacing the design discards a useful failing example before checking a narrow explanation.",
+      "actions": [
+        {
+          "text": "Replace the receipt design",
+          "effect": "Replacing the design discards a useful failing example before checking a narrow explanation.",
+          "recommended": false
+        },
+        {
+          "text": "Keep the case and try one correction",
+          "effect": "Compare the saved receipt with the event before writing. Replay the interrupted batch to see if the next tool finishes.",
+          "recommended": true
+        }
+      ],
+      "target": "reflect"
+    },
+    {
+      "title": "The plan cannot expose the fault",
+      "signal": "Every proposed check retries in the same process. The suspect state lives only in memory.",
+      "consequence": "Another in-process run can pass with the same hidden defect.",
+      "actions": [
+        {
+          "text": "Replan around a restart",
+          "effect": "Interrupt after the commit. Reopen the database in a fresh process and check both receipt identities before and after retry.",
+          "recommended": true
+        },
+        {
+          "text": "Repeat the existing checks",
+          "effect": "Another in-process run can pass with the same hidden defect.",
+          "recommended": false
+        }
+      ],
+      "target": "plan"
+    },
+    {
+      "title": "The design fails repeatedly",
+      "signal": "Several candidate repairs key receipts by tool alone. The owner now requires a second return cycle for the same tool.",
+      "consequence": "A second valid notice may disappear behind a previous receipt. A retry cannot fix an ambiguous identity.",
+      "actions": [
+        {
+          "text": "Retry the same key",
+          "effect": "A second valid notice may disappear behind a previous receipt. A retry cannot fix an ambiguous identity.",
+          "recommended": false
+        },
+        {
+          "text": "Revisit the identity design",
+          "effect": "Return the repeated failure to search. With the revised scope confirmed, compare designs against both a replay and a distinct return cycle. Replan if no candidate meets both.",
+          "recommended": true
+        }
+      ],
+      "target": "search"
+    },
+    {
+      "title": "The allowance is spent",
+      "signal": "The final permitted attempt ended before the post-edit check. A candidate remains unverified.",
+      "consequence": "A further attempt would exceed delegated authority. An unchecked draft still cannot be accepted.",
+      "actions": [
+        {
+          "text": "Pause and ask the owner",
+          "effect": "Save the revision, last confirmed state and missing check. Only the human owner can authorise more work.",
+          "recommended": true
+        },
+        {
+          "text": "Run one more branch",
+          "effect": "A further attempt would exceed delegated authority. An unchecked draft still cannot be accepted.",
+          "recommended": false
+        }
+      ],
+      "target": "govern"
+    }
+  ],
+  "teamCases": [
+    {
+      "title": "Ambiguous responsibility",
+      "signal": "Development and quality each expect the other to design the interruption test.",
+      "consequence": "The delivery code can arrive with no test of the crash boundary.",
+      "actions": [
+        {
+          "text": "Name a test owner",
+          "effect": "Quality accepts the independent replay. Development returns a smaller regression test with the patch.",
+          "recommended": true
+        },
+        {
+          "text": "Assume both will cover it",
+          "effect": "The delivery code can arrive with no test of the crash boundary.",
+          "recommended": false
+        }
+      ],
+      "target": "lead"
+    },
+    {
+      "title": "Missing authority",
+      "signal": "A developer wants a real message to count as delivery. The exercise covers a stored receipt only.",
+      "consequence": "Changing the definition silently would move acceptance beyond the approved boundary.",
+      "actions": [
+        {
+          "text": "Let the developer redefine delivery",
+          "effect": "Changing the definition silently would move acceptance beyond the approved boundary.",
+          "recommended": false
+        },
+        {
+          "text": "Ask the policy owner",
+          "effect": "The owner settles the meaning of delivery before the lead assigns any new work.",
+          "recommended": true
+        }
+      ],
+      "target": "owner"
+    },
+    {
+      "title": "Unnecessary delegation",
+      "signal": "A worker has the contract and a reproducible failing case. Another coordinator offers to relay the patch request.",
+      "consequence": "Another handoff adds a queue and another copy of context without supplying a missing capability.",
+      "actions": [
+        {
+          "text": "Create a relay task",
+          "effect": "Another handoff adds a queue and another copy of context without supplying a missing capability.",
+          "recommended": false
+        },
+        {
+          "text": "Keep the assigned writer",
+          "effect": "One writer returns the narrow patch and test to quality. Independent review still follows.",
+          "recommended": true
+        }
+      ],
+      "target": "developer"
+    },
+    {
+      "title": "Repeated work",
+      "signal": "Two workers both claim the delivery module. Each is preparing a different fix.",
+      "consequence": "Overlapping writes can silently replace a repair and invalidate the first test report.",
+      "actions": [
+        {
+          "text": "Reserve one writer",
+          "effect": "The lead gives one worker the file and the other a read-only challenge case. Both identify the same candidate.",
+          "recommended": true
+        },
+        {
+          "text": "Let both write to the same file",
+          "effect": "Overlapping writes can silently replace a repair and invalidate the first test report.",
+          "recommended": false
+        }
+      ],
+      "target": "lead"
+    },
+    {
+      "title": "Inconsistent context",
+      "signal": "The latest caller promises tool, hold, member. The handover still says tool, member, hold.",
+      "consequence": "Both interpretations use three integers. The wrong one may reach a different borrower without an exception.",
+      "actions": [
+        {
+          "text": "Trust the handover",
+          "effect": "Both interpretations use three integers. The wrong one may reach a different borrower without an exception.",
+          "recommended": false
+        },
+        {
+          "text": "Reconcile the contract",
+          "effect": "The architect anchors the handover to the caller revision and supplies three distinct values to expose a swap.",
+          "recommended": true
+        }
+      ],
+      "target": "architect"
+    },
+    {
+      "title": "Missing verification",
+      "signal": "The only passing report was produced before the latest edit.",
+      "consequence": "The new revision could break recovery even if the previous run passed.",
+      "actions": [
+        {
+          "text": "Request a fresh replay",
+          "effect": "Quality checks the exact candidate or reports the check as unavailable. Release remains on hold.",
+          "recommended": true
+        },
+        {
+          "text": "Carry the old result forward",
+          "effect": "The new revision could break recovery even if the previous run passed.",
+          "recommended": false
+        }
+      ],
+      "target": "quality"
+    },
+    {
+      "title": "Conflicting decisions",
+      "signal": "Development calls a duplicate insert harmless. Quality reports that it prevents the next notice.",
+      "consequence": "A vote cannot tell whether the second notice was written.",
+      "actions": [
+        {
+          "text": "Compare the stored rows",
+          "effect": "The reviewer checks the pending flag and both receipt identities against the agreed rule. An unresolved policy conflict goes back to the lead.",
+          "recommended": true
+        },
+        {
+          "text": "Accept the majority view",
+          "effect": "A vote cannot tell whether the second notice was written.",
+          "recommended": false
+        }
+      ],
+      "target": "review"
+    },
+    {
+      "title": "Inappropriate escalation",
+      "signal": "A missing fixture blocks one test. The scope and budget remain clear. Someone proposes changing the business rule.",
+      "consequence": "Changing policy to excuse a fixture defect risks weakening the contract and delaying a routine repair.",
+      "actions": [
+        {
+          "text": "Escalate for a policy exception",
+          "effect": "Changing policy to excuse a fixture defect risks weakening the contract and delaying a routine repair.",
+          "recommended": false
+        },
+        {
+          "text": "Repair the fixture first",
+          "effect": "Quality restores the approved fixture, reruns the case and reports any remaining blocker. A change in delivery policy still belongs to the owner.",
+          "recommended": true
+        }
+      ],
+      "target": "quality"
+    }
+  ]
+}

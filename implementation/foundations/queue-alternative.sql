@@ -1,0 +1,1 @@
+SELECT t.tool_id, h.hold_id FROM tools t JOIN holds h ON h.tool_id = t.tool_id WHERE t.state = 'shelf' AND h.cancelled IS NULL AND NOT EXISTS (SELECT 1 FROM holds b WHERE b.tool_id = h.tool_id AND b.cancelled IS NULL AND (b.joined, b.hold_id) < (h.joined, h.hold_id)) ORDER BY t.tool_id

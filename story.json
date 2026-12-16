@@ -1,0 +1,214 @@
+{
+  "education": [
+    {
+      "title": "HyperionDev",
+      "detail": "I completed the Software Engineer Bootcamp in 2022. It covered programming, software engineering, data science and advanced algorithms."
+    },
+    {
+      "title": "Eduvos",
+      "detail": "I studied towards a Bachelor of Science in Information Technology specialising in Data Science from 2024 and sat my final examinations in 2026."
+    }
+  ],
+  "journey": [
+    {
+      "title": "Financial freedom and technical analysis",
+      "period": "Starting point",
+      "summary": "I wanted to investigate my trading ideas systematically. That ambition led me into software.",
+      "problem": "Looking back at a chart, it was easy to recognise a pattern. Could I describe the same decision precisely enough to make it repeatable?",
+      "evidence": "My early research notes and my 2022 web CV both trace my interest back to quantitative work and large spreadsheets.",
+      "decision": "I began asking which observations a rule needed and which parts of the analysis I could automate.",
+      "lesson": "A financial ambition gave me an engineering problem. The work here makes no claim about trading returns.",
+      "link": "#chapter-01"
+    },
+    {
+      "title": "When the spreadsheet became a design choice",
+      "period": "Early experiments",
+      "summary": "I remember planning to implement ideas from my trading studies in Excel. The timing of the work changed my choice of tool.",
+      "problem": "I wanted to refresh the analysis as observations arrived, repeat it and inspect failures. The workbook I had in mind looked increasingly difficult to manage.",
+      "evidence": "My earlier work establishes the spreadsheet starting point. The judgement about real-time operation is my recollection of that particular design.",
+      "decision": "I chose to pursue Python for the automation and keep spreadsheets available for exploration.",
+      "lesson": "A tool can be useful for discovering a rule and awkward for operating it under my constraints.",
+      "link": "#chapter-09"
+    },
+    {
+      "title": "My first GitHub CV",
+      "period": "October 2022",
+      "summary": "A personal HTML page put my change of direction into words.",
+      "problem": "How could I show that I was learning to build software while I was still finding my way around programming?",
+      "evidence": "My October 2022 page mentions the spreadsheets and lists a Python financial calculator and a task manager among my early projects.",
+      "decision": "I used the web page to show what I had practised. I completed the HyperionDev Software Engineer Bootcamp that year.",
+      "lesson": "Today I would also show where a program fails, who is affected and how I checked the fix.",
+      "link": "#chapter-03"
+    },
+    {
+      "title": "A second way to study",
+      "period": "From 2022",
+      "summary": "I started experimenting with ChatGPT out of curiosity. The useful questions soon went beyond a suggested fix.",
+      "problem": "A fluent answer could conceal my own uncertainty about the requirement. I needed a way to discover what I had missed.",
+      "evidence": "In later work I used assistants to compare designs, organise research, turn concerns into requirements and examine failures with me.",
+      "decision": "I began asking what each alternative assumed, then turning one assumption into something we could try.",
+      "lesson": "I learn more when I can predict what a change will do before I see the result.",
+      "link": "#chapter-02"
+    },
+    {
+      "title": "Data science alongside software engineering",
+      "period": "2024–2026",
+      "summary": "I studied towards a BSc in Information Technology specialising in Data Science at Eduvos.",
+      "problem": "Programming gave me a way to express an idea. I also needed to judge what I could infer from a dataset.",
+      "evidence": "My coursework included algorithms, linear algebra, machine learning and a data science project. I sat my final examinations in 2026.",
+      "decision": "I pursued software and data science as foundations for quantitative work and, increasingly, AI evaluation.",
+      "lesson": "A module gives me concepts to draw on. Deciding whether to release a change calls for practice with consequences.",
+      "link": "#chapter-03"
+    },
+    {
+      "title": "A candlestick prototype",
+      "period": "Early independent work",
+      "summary": "I remember taking my independently directed pattern-recognition prototype into demo testing.",
+      "problem": "Could I move a trading idea from a description to a program that actually responded to observations?",
+      "evidence": "An early repository description records the Python pattern-recognition idea. The demo milestone comes from my own account. I have no published run record for it.",
+      "decision": "I took the experience as a reason to attempt a more ambitious independent project.",
+      "lesson": "Getting a program to run and establishing the value of its decisions require different evidence.",
+      "link": "#chapter-01"
+    },
+    {
+      "title": "MLQAHFTSS and the cost of a design",
+      "period": "Independent quantitative engineering",
+      "summary": "My most mature independent project forced me to think about the life of a system after the first prototype.",
+      "problem": "A broad design assumed resources and operational support I could not take for granted. A change in one component could alter the behaviour of another.",
+      "evidence": "The project records trace a move from cloud-oriented proposals towards local development, shared interfaces and smaller changes that I could review through their callers.",
+      "decision": "I asked assistants to work from explicit requirements, preserve reusable components and distinguish a prerequisite from an integrated result.",
+      "lesson": "I can share how I direct the engineering while protecting the quantitative methods. A component check leaves the whole system open to further review.",
+      "link": "#chapter-09"
+    },
+    {
+      "title": "Simulate Learning",
+      "period": "A parallel line of research",
+      "summary": "I tried to learn a profession by modelling the decisions behind the job titles.",
+      "problem": "I could pass a module and still be unsure what to hand a colleague who needed to act on my work.",
+      "evidence": "My early research notes and manifesto modelled a financial technology organisation and a software team. I used this fictional company to examine inputs, responsibilities and handoffs.",
+      "decision": "I began to study a role, make a decision in context and revise my understanding after seeing what the next role needed.",
+      "lesson": "Continuous thinking, learning and doing became a research philosophy. The simulation offers practice, with no employment or measured learning outcome implied.",
+      "link": "#chapter-02"
+    },
+    {
+      "title": "The Six Vessel",
+      "period": "Workspace design and prototypes",
+      "summary": "I wanted to preserve useful engineering knowledge between interactions with a model.",
+      "problem": "Complex work meant explaining the same files again, moving errors between interfaces and balancing cost, context and differences between models.",
+      "evidence": "The design records describe interacting planning, action and reflection loops. Prototype source covers selected mechanisms including task planning and feedback.",
+      "decision": "I explored how a workspace could recognise a failed attempt, recover relevant evidence and choose between repair, replanning and human help.",
+      "lesson": "An implemented component answers a narrower question than a working cognitive architecture.",
+      "link": "#chapter-05"
+    },
+    {
+      "title": "Hermes–OMAS",
+      "period": "September 2026 records",
+      "summary": "Once I had several specialist roles, I had to decide which ones could create more work.",
+      "problem": "A reviewer can be qualified to identify a defect without having authority to launch a repair.",
+      "evidence": "An archived configuration assigned delegation to four of 45 profiles. Limited runtime checks included an allowed child task and a restricted profile without that tool.",
+      "decision": "I made delegation an explicit decision for each role and explored how specialists might coordinate through a common operating procedure.",
+      "lesson": "Testing a permission boundary gives me evidence for that boundary. A complete autonomous engineering organisation remains an ambition.",
+      "link": "#chapter-06"
+    },
+    {
+      "title": "An assignment that stopped too early",
+      "period": "26 November 2026",
+      "summary": "I challenged a workflow that treated a prerequisite as the engineering outcome.",
+      "problem": "The proposed work could finish with a preparatory change while the behaviour I had requested was still absent.",
+      "evidence": "My intervention and the assistant’s response are recorded. The guidance was revised. A separate decision still blocked the wider work.",
+      "decision": "I asked for a reusable instruction that kept the requested behaviour in view and named the decision still needed.",
+      "lesson": "A clearer assignment can be valuable even while the software remains unverified.",
+      "link": "#chapter-09"
+    },
+    {
+      "title": "From a project list to inspectable work",
+      "period": "December 2026",
+      "summary": "My CV moved from describing a private system towards showing the engineering method behind it.",
+      "problem": "I could put an architecture on a CV. How could an engineer challenge the way I made a decision without access to the private project?",
+      "evidence": "My specialist CV emphasised developer tooling and integration. A later AI engineering version led with The Six Vessel, Anti-TSV and Hermes–OMAS and linked directly to research.",
+      "decision": "I chose public examples that let someone follow a requirement into an implementation, test and recorded decision.",
+      "lesson": "The most useful link on a CV can be the example on which a reviewer disagrees with me.",
+      "link": "#inside"
+    },
+    {
+      "title": "Anti-TSV inside existing tools",
+      "period": "11–12 December 2026",
+      "summary": "I extracted parts of The Six Vessel into a smaller workflow that could run through existing AI clients.",
+      "problem": "Waiting for the full workspace would postpone a basic test. Could another role recover the exact repair and its verification?",
+      "evidence": "A scripted Codex handoff returned the faulty candidate, accepted the repair at revision nine and recovered that decision in a fresh session. A separate client check exposed a gap in how case assignments were enforced.",
+      "decision": "I used the Model Context Protocol and a shared journal to give each role a small set of actions.",
+      "lesson": "A tool can enforce some decisions directly. Its presence alone tells me little about how a model will use it.",
+      "link": "#chapter-11"
+    },
+    {
+      "title": "A perfect score with no room to improve",
+      "period": "11 December 2026 studies",
+      "summary": "I tested whether a written lesson helped a fresh AI reviewer judge unfamiliar incidents.",
+      "problem": "The handoff worked. I still wanted to know whether giving a reviewer the benefit of a previous repair would change its decisions.",
+      "evidence": "Two studies produced 20 judgements on ten distinct cases. Baseline and lesson conditions each got all ten right.",
+      "decision": "I kept the zero gain and moved towards a harder task in which a participant had to change software and justify the result.",
+      "lesson": "A perfect baseline can be poor evidence for an improvement hypothesis.",
+      "link": "#chapter-12"
+    },
+    {
+      "title": "An experiment a visitor could run",
+      "period": "13 December 2026",
+      "summary": "I wanted to let another engineer change the environment around a model and see what happened.",
+      "problem": "The appeal of a hosted model and an existing agent harness was obvious. Comparing workflows also meant knowing which tools, instructions and retries were involved.",
+      "evidence": "The early feasibility review examined DeepSeek Harness, OpenCode, Codex, Inspect and Harbor. A small command-line design offered a narrower way to observe requests.",
+      "decision": "I pursued a portable experiment with a separate evaluator and a synthetic organisation called Relay.",
+      "lesson": "For another engineer to reproduce the demonstration, I had to account for the execution environment.",
+      "link": "#chapter-13"
+    },
+    {
+      "title": "When a free route failed the brief",
+      "period": "14–15 December 2026",
+      "summary": "I initially selected OpenRouter to compare hosted models without additional expenditure.",
+      "problem": "A zero price in a model catalogue did not settle availability, data handling or support for the controls I wanted.",
+      "evidence": "The endpoint review found no route meeting all of my conditions. A subsequent direct NVIDIA NIM trial returned the expected synthetic text.",
+      "decision": "I separated the direct trial from the earlier route policy and kept its connectivity check out of the engineering results.",
+      "lesson": "A provider can answer a tiny request and still reject an engineering request. Record each step separately.",
+      "link": "#chapter-15"
+    },
+    {
+      "title": "Seven reads in ten turns",
+      "period": "15 December 2026",
+      "summary": "The first Nemotron Lightning runs revealed how much of the request budget went into navigation.",
+      "problem": "Each participant chose to inspect the same seven files. The interface allowed just one path per read.",
+      "evidence": "Three sessions stopped on invalid search actions. Three reached the ten-request ceiling. No session submitted a repair.",
+      "decision": "I changed the interface to offer a repository map, grouped reads and corrective feedback. The next design allowed work to continue while the participant made progress.",
+      "lesson": "The interaction budget and the unit of work have to be designed together.",
+      "link": "#lab-context"
+    },
+    {
+      "title": "Two edits and an unanswered question",
+      "period": "15 December 2026",
+      "summary": "The redesigned interface recorded a change to the queue in each of two hosted sessions.",
+      "problem": "Could automatic guidance help a model reach an independently verified implementation?",
+      "evidence": "Eight Super VL and Ultra calibration sessions yielded two applied edits, both under automatic guidance. Neither edit was executed or submitted. Checks on the starting files could not decide either case.",
+      "decision": "I kept the edits as observations and left the comparison open. The apparatus changed between attempts.",
+      "lesson": "A revision proves the file changed. The next question is whether the changed behaviour can be tested safely.",
+      "link": "#lab-events"
+    },
+    {
+      "title": "A workstation has an availability requirement",
+      "period": "15 December 2026",
+      "summary": "A proposed way to isolate unfamiliar code put the machine I relied on for other work at risk.",
+      "problem": "Independent execution had become a dependency of an increasingly ambitious research platform.",
+      "evidence": "During an attempt to enable local virtualisation, startup failed before sign-in. Recovery and rollback followed. The precise technical cause remains unresolved.",
+      "decision": "I withdrew the infrastructure requirement and stopped using the workstation as an experimental execution target.",
+      "lesson": "I could act on the availability risk without claiming to have diagnosed the exact fault.",
+      "link": "#chapter-15"
+    },
+    {
+      "title": "A publication with experiments inside it",
+      "period": "December 2026",
+      "summary": "I returned to the visitor’s task. Can another engineer examine the decisions, challenge the evidence and understand my contribution?",
+      "problem": "A general research platform was becoming a separate long-term product. Finishing it would delay the very work I wanted people to see.",
+      "evidence": "I already had purpose-built examples, public code, test records, real sessions and useful failures to investigate.",
+      "decision": "I preserved the research software separately and made this publication usable in a browser. Recorded observations sit alongside clearly labelled exercises.",
+      "lesson": "I want my work judged by what another engineer can inspect, including the points where the evidence runs out.",
+      "link": "#inside"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+--- a/relay/queue.py
++++ b/relay/queue.py
+@@ -1,18 +1,22 @@
+-"""Select reservations for the returned stock."""
++"""One current winner for each tool. The queue never performs I/O."""
++
++
++def eligible(row, now):
++    _, _, _, _, joined, cancelled, expires = row
++    return joined <= now and cancelled is None and (expires is None or now < expires)
+ 
+ 
+ def choose(tools, holds, now):
+-    assignments = []
+-    for tool, branch in tools:
+-        matches = []
+-        for row in holds:
+-            hold, wanted, member, pickup, joined, cancelled, expires = row
+-            if wanted != tool or joined > now or cancelled:
+-                continue
+-            if expires is not None and expires < now:
+-                continue
+-            matches.append(row)
+-        if matches:
+-            winner = min(matches, key=lambda r: (r[4], -r[0]))
+-            assignments.append([tool, winner[0], winner[2], branch, winner[3]])
+-    return sorted(assignments)
++    origins = dict(tools)
++    winners = {}
++    for row in holds:
++        hold, tool, _, _, joined, _, _ = row
++        if tool not in origins or not eligible(row, now):
++            continue
++        current = winners.get(tool)
++        if current is None or (joined, hold) < (current[4], current[0]):
++            winners[tool] = row
++    return [
++        [tool, row[0], row[2], origins[tool], row[3]]
++        for tool, row in sorted(winners.items())
++    ]
+--- a/tests/test_repair.py
++++ b/tests/test_repair.py
+@@ -1,18 +1,28 @@
+-"""A branch ramp-up check. Extend this suite for the new issue."""
++"""Regression cases for circulation across branches."""
+ import unittest
+ 
+-from relay import allocate, deliver, open_db, seed, snapshot
++from relay import allocate, deliver, open_db, seed, snapshot, Interrupted, notifications
+ 
+ 
+ class Branches(unittest.TestCase):
+-    def test_branch_runs(self):
+-        for branch in range(20):
+-            with self.subTest(branch=branch):
+-                db = open_db()
+-                try:
+-                    seed(db, [(7, branch)], [(9, 7, 81, branch, 2, None, 50)])
+-                    self.assertIsInstance(allocate(db, 10), list)
+-                    deliver(db)
+-                    self.assertEqual(len(snapshot(db)["receipts"]), 1)
+-                finally:
+-                    db.close()
++    def setUp(self):
++        self.db = open_db()
++        self.addCleanup(self.db.close)
++
++    def test_at_expiry_move_to_the_next_hold(self):
++        seed(self.db, [(8, 2)], [
++            (23, 8, 5, 2, 1, None, 9),
++            (24, 8, 6, 4, 3, None, 10),
++        ])
++        self.assertEqual(allocate(self.db, 9), [[8, 24, 6, 2, 4]])
++        self.assertEqual(snapshot(self.db)["transfers"], [[8, 2, 4]])
++
++    def test_tie_cancelled_at_zero_and_future_request(self):
++        seed(self.db, [(7, 6)], [
++            (3, 7, 103, 4, 4, None, None),
++            (1, 7, 101, 4, 0, 0, None),
++            (2, 7, 102, 6, 4, None, None),
++            (4, 7, 104, 4, 5, None, None),
++        ])
++        self.assertEqual(allocate(self.db, 4), [[7, 2, 102, 6, 6]])
++        self.assertEqual(snapshot(self.db)["transfers"], [])

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="356" viewBox="0 0 840 356" role="img" aria-labelledby="name desc">
+<title id="name">Which revision did the tests examine?</title><desc id="desc">Identify a single change. Examine five gates. Any known failure rejects it. Missing evidence without a failure withholds acceptance. Only five passes permit acceptance.</desc>
+<rect width="840" height="356" rx="12" fill="#1c2934"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="38" fill="#ff9e63" font-size="20" font-weight="bold" text-anchor="start">Which revision did the tests examine?</text>
+<path d="M30 55H810" stroke="#667481"/>
+<text x="30" y="90" fill="#fffdf7" font-size="21" font-weight="bold" text-anchor="start">01    Fix the task, scope and revision</text>
+<text x="810" y="90" fill="#d9ebf4" font-size="20" font-weight="bold" text-anchor="end">02    Check each obligation</text>
+<rect x="30" y="111" width="148" height="80" rx="7" fill="#d9ebf4"/>
+<text x="104" y="145" fill="#1c2934" font-size="28" font-weight="bold" text-anchor="middle">F</text>
+<text x="104" y="174" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="middle">Function</text>
+<rect x="188" y="111" width="148" height="80" rx="7" fill="#d9ebf4"/>
+<text x="262" y="145" fill="#1c2934" font-size="28" font-weight="bold" text-anchor="middle">N</text>
+<text x="262" y="174" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="middle">Constraints</text>
+<rect x="346" y="111" width="148" height="80" rx="7" fill="#d9ebf4"/>
+<text x="420" y="145" fill="#1c2934" font-size="28" font-weight="bold" text-anchor="middle">AF</text>
+<text x="420" y="174" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="middle">Architecture</text>
+<rect x="504" y="111" width="148" height="80" rx="7" fill="#d9ebf4"/>
+<text x="578" y="145" fill="#1c2934" font-size="28" font-weight="bold" text-anchor="middle">T</text>
+<text x="578" y="174" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="middle">Test quality</text>
+<rect x="662" y="111" width="148" height="80" rx="7" fill="#d9ebf4"/>
+<text x="736" y="145" fill="#1c2934" font-size="28" font-weight="bold" text-anchor="middle">E</text>
+<text x="736" y="174" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="middle">Evidence</text>
+<text x="30" y="229" fill="#fffdf7" font-size="20" font-weight="bold" text-anchor="start">03    Decide for that revision</text>
+<rect x="30" y="250" width="205" height="79" rx="7" fill="#ff9e63"/>
+<text x="132.5" y="280" fill="#1c2934" font-size="17" font-weight="normal" text-anchor="middle">Any failure</text>
+<text x="132.5" y="309" fill="#1c2934" font-size="19" font-weight="bold" text-anchor="middle">REJECT</text>
+<rect x="248" y="250" width="340" height="79" rx="7" fill="#fffdf7"/>
+<text x="418.0" y="280" fill="#1c2934" font-size="17" font-weight="normal" text-anchor="middle">Unknowns only or with passes</text>
+<text x="418.0" y="309" fill="#1c2934" font-size="19" font-weight="bold" text-anchor="middle">WITHHOLD ACCEPTANCE</text>
+<rect x="601" y="250" width="209" height="79" rx="7" fill="#d9ebf4"/>
+<text x="705.5" y="280" fill="#1c2934" font-size="17" font-weight="normal" text-anchor="middle">Five passes</text>
+<text x="705.5" y="309" fill="#1c2934" font-size="19" font-weight="bold" text-anchor="middle">ACCEPT</text>
+</g></svg>

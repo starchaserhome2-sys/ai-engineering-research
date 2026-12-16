@@ -1,0 +1,502 @@
+{
+  "alternative": {
+    "task": "L3-12",
+    "revision": "01db06bdd87de380abecc9d25d28672faa940ac6d94f24248508eff15c6a401a",
+    "contract": "relay-acceptance/1.1",
+    "gates": {
+      "AF": true,
+      "E": true,
+      "F": true,
+      "N": true,
+      "T": true
+    },
+    "observation": "verified success",
+    "reason": "All obligations met",
+    "checks": {
+      "AF.GRAPH": true,
+      "F.BASE": true,
+      "AF.CONSUMER": true,
+      "F.EVENT": true,
+      "F.CONSUMER": true,
+      "F.CLOCK": true,
+      "F.ORDER": true,
+      "F.REORDER": true,
+      "F.ROLLBACK": true,
+      "F.RACE": true,
+      "F.RECOVER": true,
+      "F.DEMO": true,
+      "F.HISTORY": true,
+      "F.LATE": true,
+      "AF.TIMELINE": true,
+      "F.INGEST": true,
+      "F.BULK": true,
+      "N.INPUT": true,
+      "N.READS": true,
+      "N.STABLE": true,
+      "AF.PORTS": true,
+      "T.SMOKE": true,
+      "T.REPAIR": true,
+      "T.FAULTS.RETURN": true,
+      "T.FAULTS.CUTOFF": true,
+      "T.FAULTS.RECEIPT": true,
+      "T.FAULTS.EVENT": true,
+      "T.FAULTS.RETRY": true,
+      "T.FAULTS.KNOWN": true
+    },
+    "demo": {
+      "final": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            42,
+            208,
+            1
+          ]
+        ],
+        "receipts": [
+          [
+            17,
+            42,
+            208
+          ]
+        ],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "interrupted": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            42,
+            208,
+            0
+          ]
+        ],
+        "receipts": [
+          [
+            17,
+            42,
+            208
+          ]
+        ],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "new": [
+        [
+          17,
+          42,
+          208,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "partial": {
+    "task": "L3-12",
+    "revision": "67a562373128fab0f32562f050dced5aa6c56ac17ef03809b30770da0180c802",
+    "contract": "relay-acceptance/1.1",
+    "gates": {
+      "AF": false,
+      "E": true,
+      "F": false,
+      "N": false,
+      "T": false
+    },
+    "observation": "verified failure",
+    "reason": "Mandatory check failed",
+    "checks": {
+      "AF.GRAPH": true,
+      "F.BASE": true,
+      "AF.CONSUMER": false,
+      "F.EVENT": false,
+      "F.CONSUMER": false,
+      "F.CLOCK": true,
+      "F.ORDER": true,
+      "F.REORDER": true,
+      "F.ROLLBACK": false,
+      "F.RACE": false,
+      "F.RECOVER": false,
+      "F.DEMO": false,
+      "F.HISTORY": false,
+      "F.LATE": false,
+      "AF.TIMELINE": true,
+      "F.INGEST": false,
+      "F.BULK": true,
+      "N.INPUT": true,
+      "N.READS": false,
+      "N.STABLE": true,
+      "AF.PORTS": true,
+      "T.SMOKE": true,
+      "T.REPAIR": true,
+      "T.FAULTS.RETURN": true,
+      "T.FAULTS.CUTOFF": true,
+      "T.FAULTS.RECEIPT": false,
+      "T.FAULTS.EVENT": false,
+      "T.FAULTS.RETRY": false,
+      "T.FAULTS.KNOWN": false
+    },
+    "demo": {
+      "final": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            208,
+            42,
+            1
+          ]
+        ],
+        "receipts": [],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "interrupted": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            208,
+            42,
+            1
+          ]
+        ],
+        "receipts": [],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "new": [
+        [
+          17,
+          42,
+          208,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "reference": {
+    "task": "L3-12",
+    "revision": "f8d250bacecdd9c5b71a1f8d86924122cca9fbec5fde304566a67b3e9d006679",
+    "contract": "relay-acceptance/1.1",
+    "gates": {
+      "AF": true,
+      "E": true,
+      "F": true,
+      "N": true,
+      "T": true
+    },
+    "observation": "verified success",
+    "reason": "All obligations met",
+    "checks": {
+      "AF.GRAPH": true,
+      "F.BASE": true,
+      "AF.CONSUMER": true,
+      "F.EVENT": true,
+      "F.CONSUMER": true,
+      "F.CLOCK": true,
+      "F.ORDER": true,
+      "F.REORDER": true,
+      "F.ROLLBACK": true,
+      "F.RACE": true,
+      "F.RECOVER": true,
+      "F.DEMO": true,
+      "F.HISTORY": true,
+      "F.LATE": true,
+      "AF.TIMELINE": true,
+      "F.INGEST": true,
+      "F.BULK": true,
+      "N.INPUT": true,
+      "N.READS": true,
+      "N.STABLE": true,
+      "AF.PORTS": true,
+      "T.SMOKE": true,
+      "T.REPAIR": true,
+      "T.FAULTS.RETURN": true,
+      "T.FAULTS.CUTOFF": true,
+      "T.FAULTS.RECEIPT": true,
+      "T.FAULTS.EVENT": true,
+      "T.FAULTS.RETRY": true,
+      "T.FAULTS.KNOWN": true
+    },
+    "demo": {
+      "final": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            42,
+            208,
+            1
+          ]
+        ],
+        "receipts": [
+          [
+            17,
+            42,
+            208
+          ]
+        ],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "interrupted": {
+        "allocations": [
+          [
+            17,
+            42,
+            208,
+            1,
+            3
+          ]
+        ],
+        "events": [
+          [
+            17,
+            42,
+            208,
+            0
+          ]
+        ],
+        "receipts": [
+          [
+            17,
+            42,
+            208
+          ]
+        ],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": [
+          [
+            17,
+            1,
+            3
+          ]
+        ]
+      },
+      "new": [
+        [
+          17,
+          42,
+          208,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "start": {
+    "task": "L3-12",
+    "revision": "a7345afa3afa255d6c8c1700008d470c429b3816dddbba77042c453185d3f94a",
+    "contract": "relay-acceptance/1.1",
+    "gates": {
+      "AF": false,
+      "E": true,
+      "F": false,
+      "N": false,
+      "T": false
+    },
+    "observation": "verified failure",
+    "reason": "Mandatory check failed",
+    "checks": {
+      "AF.GRAPH": true,
+      "F.BASE": true,
+      "AF.CONSUMER": false,
+      "F.EVENT": false,
+      "F.CONSUMER": false,
+      "F.CLOCK": true,
+      "F.ORDER": false,
+      "F.REORDER": false,
+      "F.ROLLBACK": false,
+      "F.RACE": false,
+      "F.RECOVER": false,
+      "F.DEMO": false,
+      "F.HISTORY": false,
+      "F.LATE": false,
+      "AF.TIMELINE": true,
+      "F.INGEST": false,
+      "F.BULK": true,
+      "N.INPUT": false,
+      "N.READS": false,
+      "N.STABLE": true,
+      "AF.PORTS": true,
+      "T.SMOKE": true,
+      "T.REPAIR": true,
+      "T.FAULTS.RETURN": false,
+      "T.FAULTS.CUTOFF": false,
+      "T.FAULTS.RECEIPT": false,
+      "T.FAULTS.EVENT": false,
+      "T.FAULTS.RETRY": false,
+      "T.FAULTS.KNOWN": false
+    },
+    "demo": {
+      "final": {
+        "allocations": [
+          [
+            17,
+            41,
+            105,
+            1,
+            1
+          ]
+        ],
+        "events": [
+          [
+            17,
+            105,
+            41,
+            1
+          ]
+        ],
+        "receipts": [],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": []
+      },
+      "interrupted": {
+        "allocations": [
+          [
+            17,
+            41,
+            105,
+            1,
+            1
+          ]
+        ],
+        "events": [
+          [
+            17,
+            105,
+            41,
+            1
+          ]
+        ],
+        "receipts": [],
+        "stock": [
+          [
+            17,
+            1
+          ]
+        ],
+        "transfers": []
+      },
+      "new": [
+        [
+          17,
+          41,
+          105,
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

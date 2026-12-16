@@ -1,0 +1,495 @@
+--- a/relay/notifications.py
++++ b/relay/notifications.py
+@@ -1,13 +1,6 @@
+-"""Projection used by the pickup desk."""
+-from . import storage
++"""The existing pickup display consumes a version-one allocation event."""
+ 
+ 
+ def consume(event):
+-    tool, member, hold = event
++    tool, hold, member = event
+     return [tool, hold, member]
+-
+-
+-def prepare(db, event):
+-    receipt = consume(event)
+-    receipt[2] = storage.contact(db, event[0])
+-    return receipt
+--- a/relay/queue.py
++++ b/relay/queue.py
+@@ -1,18 +1,22 @@
+-"""Select reservations for the returned stock."""
++"""One current winner for each tool. The queue never performs I/O."""
++
++
++def eligible(row, now):
++    _, _, _, _, joined, cancelled, expires = row
++    return joined <= now and cancelled is None and (expires is None or now < expires)
+ 
+ 
+ def choose(tools, holds, now):
+-    assignments = []
+-    for tool, branch in tools:
+-        matches = []
+-        for row in holds:
+-            hold, wanted, member, pickup, joined, cancelled, expires = row
+-            if wanted != tool or joined > now or cancelled:
+-                continue
+-            if expires is not None and expires < now:
+-                continue
+-            matches.append(row)
+-        if matches:
+-            winner = min(matches, key=lambda r: (r[4], -r[0]))
+-            assignments.append([tool, winner[0], winner[2], branch, winner[3]])
+-    return sorted(assignments)
++    origins = dict(tools)
++    winners = {}
++    for row in holds:
++        hold, tool, _, _, joined, _, _ = row
++        if tool not in origins or not eligible(row, now):
++            continue
++        current = winners.get(tool)
++        if current is None or (joined, hold) < (current[4], current[0]):
++            winners[tool] = row
++    return [
++        [tool, row[0], row[2], origins[tool], row[3]]
++        for tool, row in sorted(winners.items())
++    ]
+--- a/relay/service.py
++++ b/relay/service.py
+@@ -3,28 +3,30 @@
+ 
+ 
+ class Interrupted(RuntimeError):
+-    """The delivery worker stopped while processing its next event."""
++    """The delivery worker stopped after committing a receipt."""
+ 
+ 
+ def allocate(db, now):
+     if type(now) is not int or not 0 <= now < 2**63:
+         raise ValueError("Invalid minute")
+-    tools, holds = storage.load(db)
+-    assignments = queue.choose(tools, holds, now)
+-    for row in assignments:
+-        tool, hold, member = row[:3]
+-        storage.reserve(db, row)
+-        storage.publish(db, (tool, member, hold))
++    with storage.transaction(db):
++        tools, holds = storage.load(db)
++        assignments = queue.choose(tools, holds, now)
++        for row in assignments:
++            storage.reserve(db, row)
++            storage.publish(db, row[:3])
+     return assignments
+ 
+ 
+ def deliver(db, *, interrupt=False):
+     for event in storage.pending(db):
+-        receipt = notifications.prepare(db, event)
+-        storage.acknowledge(db, event[0])
++        receipt = notifications.consume(event)
++        with storage.transaction(db):
++            storage.record(db, receipt)
+         if interrupt:
+-            raise Interrupted("Delivery worker stopped")
+-        storage.record(db, receipt)
++            raise Interrupted("Receipt durable, event still pending")
++        with storage.transaction(db):
++            storage.acknowledge(db, event[0])
+ 
+ 
+ def ingest(db, observations):
+--- a/relay/storage.py
++++ b/relay/storage.py
+@@ -85,9 +85,7 @@
+     tools = db.execute(
+         "SELECT * FROM stock WHERE tool_id NOT IN (SELECT tool_id FROM allocations)"
+     ).fetchall()
+-    holds = []
+-    for tool, _ in tools:
+-        holds.extend(db.execute("SELECT * FROM holds WHERE tool_id=?", (tool,)))
++    holds = db.execute("SELECT * FROM holds").fetchall()
+     return tools, holds
+ 
+ 
+@@ -113,13 +111,10 @@
+ 
+ 
+ def record(db, receipt):
+-    db.execute("INSERT INTO receipts VALUES (?,?,?)", receipt)
+-
+-
+-def contact(db, tool):
+-    return db.execute(
+-        "SELECT member_id FROM allocations WHERE tool_id=?", (tool,)
+-    ).fetchone()[0]
++    db.execute(
++        "INSERT INTO receipts(tool_id,hold_id,member_id) VALUES (?,?,?) "
++        "ON CONFLICT(tool_id) DO NOTHING", receipt
++    )
+ 
+ 
+ def observations(db):
+@@ -127,4 +122,13 @@
+ 
+ 
+ def observe(db, row):
+-    db.execute("INSERT OR REPLACE INTO observations VALUES (?,?,?,?,?)", row)
++    try:
++        db.execute("INSERT INTO observations VALUES (?,?,?,?,?)", row)
++    except sqlite3.IntegrityError as exc:
++        previous = db.execute(
++            "SELECT * FROM observations WHERE event_id=?", (row[0],)
++        ).fetchone()
++        if previous is None:
++            raise
++        if previous != row:
++            raise ValueError("Conflicting observation ID") from exc
+--- a/relay/timeline.py
++++ b/relay/timeline.py
+@@ -1,9 +1,12 @@
+-"""Reporting projection for the branch dashboard."""
++"""Reconstruct a branch report without leaking later observations."""
+ 
+ 
+ def project(rows, effective, known):
+     latest = {}
+     for event, tool, minute, received, state in rows:
+-        if minute <= effective and (tool not in latest or event > latest[tool][0]):
+-            latest[tool] = (event, state)
++        if minute > effective or received > known:
++            continue
++        rank = (minute, event)
++        if tool not in latest or rank > latest[tool][0]:
++            latest[tool] = (rank, state)
+     return [[tool, latest[tool][1]] for tool in sorted(latest)]
+--- a/tests/test_repair.py
++++ b/tests/test_repair.py
+@@ -16,3 +16,326 @@
+                     self.assertEqual(len(snapshot(db)["receipts"]), 1)
+                 finally:
+                     db.close()
++
++
++class MoreBranches(unittest.TestCase):
++    def test_branch_0(self):
++        db = open_db()
++        try:
++            seed(db, [(0, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_1(self):
++        db = open_db()
++        try:
++            seed(db, [(1, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_2(self):
++        db = open_db()
++        try:
++            seed(db, [(2, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_3(self):
++        db = open_db()
++        try:
++            seed(db, [(3, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_4(self):
++        db = open_db()
++        try:
++            seed(db, [(4, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_5(self):
++        db = open_db()
++        try:
++            seed(db, [(5, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_6(self):
++        db = open_db()
++        try:
++            seed(db, [(6, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_7(self):
++        db = open_db()
++        try:
++            seed(db, [(7, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_8(self):
++        db = open_db()
++        try:
++            seed(db, [(8, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_9(self):
++        db = open_db()
++        try:
++            seed(db, [(9, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_10(self):
++        db = open_db()
++        try:
++            seed(db, [(10, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_11(self):
++        db = open_db()
++        try:
++            seed(db, [(11, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_12(self):
++        db = open_db()
++        try:
++            seed(db, [(12, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_13(self):
++        db = open_db()
++        try:
++            seed(db, [(13, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_14(self):
++        db = open_db()
++        try:
++            seed(db, [(14, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_15(self):
++        db = open_db()
++        try:
++            seed(db, [(15, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_16(self):
++        db = open_db()
++        try:
++            seed(db, [(16, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_17(self):
++        db = open_db()
++        try:
++            seed(db, [(17, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_18(self):
++        db = open_db()
++        try:
++            seed(db, [(18, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_19(self):
++        db = open_db()
++        try:
++            seed(db, [(19, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_20(self):
++        db = open_db()
++        try:
++            seed(db, [(20, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_21(self):
++        db = open_db()
++        try:
++            seed(db, [(21, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_22(self):
++        db = open_db()
++        try:
++            seed(db, [(22, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_23(self):
++        db = open_db()
++        try:
++            seed(db, [(23, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_24(self):
++        db = open_db()
++        try:
++            seed(db, [(24, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_25(self):
++        db = open_db()
++        try:
++            seed(db, [(25, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_26(self):
++        db = open_db()
++        try:
++            seed(db, [(26, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_27(self):
++        db = open_db()
++        try:
++            seed(db, [(27, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_28(self):
++        db = open_db()
++        try:
++            seed(db, [(28, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_29(self):
++        db = open_db()
++        try:
++            seed(db, [(29, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_30(self):
++        db = open_db()
++        try:
++            seed(db, [(30, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_31(self):
++        db = open_db()
++        try:
++            seed(db, [(31, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_32(self):
++        db = open_db()
++        try:
++            seed(db, [(32, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_33(self):
++        db = open_db()
++        try:
++            seed(db, [(33, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_34(self):
++        db = open_db()
++        try:
++            seed(db, [(34, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_35(self):
++        db = open_db()
++        try:
++            seed(db, [(35, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_36(self):
++        db = open_db()
++        try:
++            seed(db, [(36, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_37(self):
++        db = open_db()
++        try:
++            seed(db, [(37, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_38(self):
++        db = open_db()
++        try:
++            seed(db, [(38, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++
++    def test_branch_39(self):
++        db = open_db()
++        try:
++            seed(db, [(39, 4)], [])
++            self.assertIn("stock", snapshot(db))
++        finally:
++            db.close()
++

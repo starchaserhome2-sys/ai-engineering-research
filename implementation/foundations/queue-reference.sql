@@ -1,0 +1,1 @@
+WITH ranked AS (SELECT tool_id, hold_id, ROW_NUMBER() OVER (PARTITION BY tool_id ORDER BY joined, hold_id) AS pos FROM holds WHERE cancelled IS NULL) SELECT t.tool_id, r.hold_id FROM tools t JOIN ranked r ON r.tool_id = t.tool_id WHERE t.state = 'shelf' AND r.pos = 1 ORDER BY t.tool_id

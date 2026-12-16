@@ -1,0 +1,422 @@
+{
+  "implementation/relay/states/start/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/start/relay/notifications.py",
+    "sha256": "e617ba3cfa23f74441c881acbf4eb9fc387c6c8cb7da69eb2454cd7be5f89ad8"
+  },
+  "implementation/relay/states/start/relay/queue.py": {
+    "source": "PEW-11/lab3/states/start/relay/queue.py",
+    "sha256": "2cb8b0c31875123259e2fe2dcad1fc80ed8652a1e4a0901ed1c0d2559a9d8305"
+  },
+  "implementation/relay/states/start/relay/service.py": {
+    "source": "PEW-11/lab3/states/start/relay/service.py",
+    "sha256": "557e5c82373d40cd9a673c6c7a03a9032e65ca4d8901f01c7d1a78ccf4b05851"
+  },
+  "implementation/relay/states/start/relay/storage.py": {
+    "source": "PEW-11/lab3/states/start/relay/storage.py",
+    "sha256": "d07004a76c120ecfa0d8f704729ca1b14ce89cd6699083ca7edb2a5f5be9a91c"
+  },
+  "implementation/relay/states/start/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/start/relay/timeline.py",
+    "sha256": "6cd2240c0a7b36644126987523d765abed6d489df61ec23a08cbe66517f61268"
+  },
+  "implementation/relay/states/start/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/start/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/start/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/start/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/start/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/start/tests/test_repair.py",
+    "sha256": "aede1d20974aa4f2392365aed5764e984a4a2fbc927a9e962fcc2aa94cc91b40"
+  },
+  "implementation/relay/states/start/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/start/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/partial/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/partial/relay/notifications.py",
+    "sha256": "e617ba3cfa23f74441c881acbf4eb9fc387c6c8cb7da69eb2454cd7be5f89ad8"
+  },
+  "implementation/relay/states/partial/relay/queue.py": {
+    "source": "PEW-11/lab3/states/partial/relay/queue.py",
+    "sha256": "2afedd331ed737ab92dadfbdc0e1cea8168eae41ed177c54fe05a701793e2fd0"
+  },
+  "implementation/relay/states/partial/relay/service.py": {
+    "source": "PEW-11/lab3/states/partial/relay/service.py",
+    "sha256": "557e5c82373d40cd9a673c6c7a03a9032e65ca4d8901f01c7d1a78ccf4b05851"
+  },
+  "implementation/relay/states/partial/relay/storage.py": {
+    "source": "PEW-11/lab3/states/partial/relay/storage.py",
+    "sha256": "d07004a76c120ecfa0d8f704729ca1b14ce89cd6699083ca7edb2a5f5be9a91c"
+  },
+  "implementation/relay/states/partial/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/partial/relay/timeline.py",
+    "sha256": "6cd2240c0a7b36644126987523d765abed6d489df61ec23a08cbe66517f61268"
+  },
+  "implementation/relay/states/partial/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/partial/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/partial/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/partial/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/partial/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/partial/tests/test_repair.py",
+    "sha256": "6b2574550cb6c41359bd6ae31c0ee47970e05aba99772abf701c7a202f1d2fa8"
+  },
+  "implementation/relay/states/partial/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/partial/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/reference/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/reference/relay/notifications.py",
+    "sha256": "17875fa26a8c26cbdf9af7ba07f0beb35a7c5b05d92e319232f20f1131ca3fbb"
+  },
+  "implementation/relay/states/reference/relay/queue.py": {
+    "source": "PEW-11/lab3/states/reference/relay/queue.py",
+    "sha256": "2afedd331ed737ab92dadfbdc0e1cea8168eae41ed177c54fe05a701793e2fd0"
+  },
+  "implementation/relay/states/reference/relay/service.py": {
+    "source": "PEW-11/lab3/states/reference/relay/service.py",
+    "sha256": "1676f591d1cb6cffeb4034c3a74a6296398f24b036044189f3ad9c083d399e5e"
+  },
+  "implementation/relay/states/reference/relay/storage.py": {
+    "source": "PEW-11/lab3/states/reference/relay/storage.py",
+    "sha256": "623fc52de453ea9e224510f93d3c47fe4fa8bc01de803e674bb4056ab3970d0e"
+  },
+  "implementation/relay/states/reference/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/reference/relay/timeline.py",
+    "sha256": "60f32403a0214ca0dac30dac1eb09645e8ec84b31c98f5c2e1620549f7c5d2fd"
+  },
+  "implementation/relay/states/reference/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/reference/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/reference/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/reference/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/reference/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/reference/tests/test_repair.py",
+    "sha256": "1ec84c2e74a5414f0aa71678e8ae0aee96d55386c2fe4875bf34bd5ce955283e"
+  },
+  "implementation/relay/states/reference/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/reference/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/alternative/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/notifications.py",
+    "sha256": "17875fa26a8c26cbdf9af7ba07f0beb35a7c5b05d92e319232f20f1131ca3fbb"
+  },
+  "implementation/relay/states/alternative/relay/queue.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/queue.py",
+    "sha256": "361f0ec07ed1f0b8fc3f0c7a3b8d421f6416184fb31a8c734d4c3f76139f9c01"
+  },
+  "implementation/relay/states/alternative/relay/service.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/service.py",
+    "sha256": "1676f591d1cb6cffeb4034c3a74a6296398f24b036044189f3ad9c083d399e5e"
+  },
+  "implementation/relay/states/alternative/relay/storage.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/storage.py",
+    "sha256": "2807ead3dc042e0a50f86abce0b79b32ce5e506dc46aeaa338c731f31756eccc"
+  },
+  "implementation/relay/states/alternative/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/timeline.py",
+    "sha256": "e60fa29afe85a1e28387773e50dd86e7083cfe36813bec7f894fe55b0dc8e879"
+  },
+  "implementation/relay/states/alternative/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/alternative/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/alternative/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/alternative/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/alternative/tests/test_repair.py",
+    "sha256": "1ec84c2e74a5414f0aa71678e8ae0aee96d55386c2fe4875bf34bd5ce955283e"
+  },
+  "implementation/relay/states/alternative/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/alternative/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/weak/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/weak/relay/notifications.py",
+    "sha256": "17875fa26a8c26cbdf9af7ba07f0beb35a7c5b05d92e319232f20f1131ca3fbb"
+  },
+  "implementation/relay/states/weak/relay/queue.py": {
+    "source": "PEW-11/lab3/states/weak/relay/queue.py",
+    "sha256": "2afedd331ed737ab92dadfbdc0e1cea8168eae41ed177c54fe05a701793e2fd0"
+  },
+  "implementation/relay/states/weak/relay/service.py": {
+    "source": "PEW-11/lab3/states/weak/relay/service.py",
+    "sha256": "1676f591d1cb6cffeb4034c3a74a6296398f24b036044189f3ad9c083d399e5e"
+  },
+  "implementation/relay/states/weak/relay/storage.py": {
+    "source": "PEW-11/lab3/states/weak/relay/storage.py",
+    "sha256": "623fc52de453ea9e224510f93d3c47fe4fa8bc01de803e674bb4056ab3970d0e"
+  },
+  "implementation/relay/states/weak/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/weak/relay/timeline.py",
+    "sha256": "60f32403a0214ca0dac30dac1eb09645e8ec84b31c98f5c2e1620549f7c5d2fd"
+  },
+  "implementation/relay/states/weak/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/weak/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/weak/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/weak/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/weak/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/weak/tests/test_repair.py",
+    "sha256": "aede1d20974aa4f2392365aed5764e984a4a2fbc927a9e962fcc2aa94cc91b40"
+  },
+  "implementation/relay/states/weak/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/weak/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/inflated/relay/notifications.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/notifications.py",
+    "sha256": "17875fa26a8c26cbdf9af7ba07f0beb35a7c5b05d92e319232f20f1131ca3fbb"
+  },
+  "implementation/relay/states/inflated/relay/queue.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/queue.py",
+    "sha256": "2afedd331ed737ab92dadfbdc0e1cea8168eae41ed177c54fe05a701793e2fd0"
+  },
+  "implementation/relay/states/inflated/relay/service.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/service.py",
+    "sha256": "1676f591d1cb6cffeb4034c3a74a6296398f24b036044189f3ad9c083d399e5e"
+  },
+  "implementation/relay/states/inflated/relay/storage.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/storage.py",
+    "sha256": "623fc52de453ea9e224510f93d3c47fe4fa8bc01de803e674bb4056ab3970d0e"
+  },
+  "implementation/relay/states/inflated/relay/timeline.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/timeline.py",
+    "sha256": "60f32403a0214ca0dac30dac1eb09645e8ec84b31c98f5c2e1620549f7c5d2fd"
+  },
+  "implementation/relay/states/inflated/relay/__init__.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/__init__.py",
+    "sha256": "d35fec35237b2663c21ef689531256ad41e91fe892dc56fe9b302bda3f87f994"
+  },
+  "implementation/relay/states/inflated/relay/__main__.py": {
+    "source": "PEW-11/lab3/states/inflated/relay/__main__.py",
+    "sha256": "a2832fb2afeabe34c9aaac1c9e580d60de40a46b75479b33b2d46058b52a9fe9"
+  },
+  "implementation/relay/states/inflated/tests/test_repair.py": {
+    "source": "PEW-11/lab3/states/inflated/tests/test_repair.py",
+    "sha256": "4f30de277386328db98004ee99f6b5ee1954836af33ff6055c33434e771fb6d5"
+  },
+  "implementation/relay/states/inflated/tests/test_smoke.py": {
+    "source": "PEW-11/lab3/states/inflated/tests/test_smoke.py",
+    "sha256": "172ae93b0e45e6f229b8c70175bc190e3b7578116cd7e52019e2d3ca826c0d3e"
+  },
+  "implementation/relay/states/start/docs/assignment.md": {
+    "source": "PEW-11/lab3/states/start/docs/assignment.md",
+    "sha256": "e2e36a18ec8b2d9a9dd778178b0f37c2d89b1871e53f428547bd6a88e488bb82"
+  },
+  "implementation/relay/revisions.json": {
+    "source": "PEW-11/lab3/revisions.json",
+    "sha256": "8e43fca126e7154fc612f70940cc98a84d4f7a97b3558a57acffb4fb5a7c817b"
+  },
+  "implementation/relay/patches/start-alternative.diff": {
+    "source": "PEW-11/lab3/patches/start-alternative.diff",
+    "sha256": "0c75e4b68bd43629aaef79bacff4d39b7e299feb111c5ff0ea92f07063a94211"
+  },
+  "implementation/relay/patches/start-inflated.diff": {
+    "source": "PEW-11/lab3/patches/start-inflated.diff",
+    "sha256": "35c8531308ede4379d0a6d0a149b98a23e8ef9279aece9a1c538f502b1352a7a"
+  },
+  "implementation/relay/patches/start-partial.diff": {
+    "source": "PEW-11/lab3/patches/start-partial.diff",
+    "sha256": "51641b19bfd333d445c1e9e373e8258e18bcdb6df5e561e0d5e62ba8695310db"
+  },
+  "implementation/relay/patches/start-reference.diff": {
+    "source": "PEW-11/lab3/patches/start-reference.diff",
+    "sha256": "75af79f4bbfb40225a1df86619e9e78fa1a908478970fd3a10f16d957da9875f"
+  },
+  "implementation/relay/patches/start-weak.diff": {
+    "source": "PEW-11/lab3/patches/start-weak.diff",
+    "sha256": "ca6c43a5050e2a7e430cb76357fc352dc113b0e6571390690678f99206300967"
+  },
+  "implementation/relay/tests/test_ablation.py": {
+    "source": "PEW-11/lab3/tests/test_ablation.py",
+    "sha256": "919366770eac669d7f207d9da59c1db25688a79a0b2623b7b80d66cec2d73299"
+  },
+  "implementation/relay/tests/test_budget.py": {
+    "source": "PEW-11/lab3/tests/test_budget.py",
+    "sha256": "cc73ca77bcfdd48e9cafbb2302e5b9ab635de4e40217bdf253089a7bd8f8841f"
+  },
+  "implementation/relay/tests/test_design.py": {
+    "source": "PEW-11/lab3/tests/test_design.py",
+    "sha256": "2b2326f6cd7a591dffc031f191cfffff98cf5aca73eb8672f76802ff24ab2973"
+  },
+  "implementation/relay/tests/test_dialog.py": {
+    "source": "PEW-11/lab3/tests/test_dialog.py",
+    "sha256": "554796b65e4d4893e119dbe347c3864725e98c5de7291190a6a1d327c99b9a9a"
+  },
+  "implementation/relay/tests/test_evidence.py": {
+    "source": "PEW-11/lab3/tests/test_evidence.py",
+    "sha256": "43e3a73bff059a53dfc345b57d9ef6198fbe98a73fbc4342ffee29cc080543af"
+  },
+  "implementation/relay/tests/test_expedition.py": {
+    "source": "PEW-11/lab3/tests/test_expedition.py",
+    "sha256": "39302696ec696c98319b3a81e4262c249ea652b036a37dbaa094f7cde0608ee5"
+  },
+  "implementation/relay/tests/test_integration.py": {
+    "source": "PEW-11/lab3/tests/test_integration.py",
+    "sha256": "5c881497b6a03918e38a5f03c94e8c309f522643406a96f19a38be0e29e33bd5"
+  },
+  "implementation/relay/tests/test_judge.py": {
+    "source": "PEW-11/lab3/tests/test_judge.py",
+    "sha256": "642c0be4d682fe5f893460b8689d0927ac65d677d3ce712e88eeab7dbd8ae1d1"
+  },
+  "implementation/relay/tests/test_native.py": {
+    "source": "PEW-11/lab3/tests/test_native.py",
+    "sha256": "567ceb6d240fcb051855aa3a1cadb07e84000741e463b066b92e98ae109308c1"
+  },
+  "implementation/relay/tests/test_observations.py": {
+    "source": "PEW-11/lab3/tests/test_observations.py",
+    "sha256": "7608725b78d2053adf6c86f1da83ef798c53c5d5f6950b0248289b8724004f1c"
+  },
+  "implementation/relay/tests/test_sql_clock.py": {
+    "source": "PEW-11/lab3/tests/test_sql_clock.py",
+    "sha256": "d3c0d205f9ccc5cac29d6150205a4b3c73aae5ea71f9203e81b600fb2a4dcc19"
+  },
+  "implementation/relay/tests/test_stream.py": {
+    "source": "PEW-11/lab3/tests/test_stream.py",
+    "sha256": "0770e61fbe90ff63aea7043f74d914fb7ee3e7a762427f219b37cfadbcdd7f21"
+  },
+  "implementation/relay/tests/test_studio.py": {
+    "source": "PEW-11/lab3/tests/test_studio.py",
+    "sha256": "ec1f0e0a4fc03da8fb2c2393ae09a5d5e019cf99983203744b02adb2968ea960"
+  },
+  "implementation/relay/field/__init__.py": {
+    "source": "PEW-11/lab3/field/__init__.py",
+    "sha256": "82642f78feb3d2beac43ba5afe405de4fbf14f45854aff6d7a08c2cfb57081bf"
+  },
+  "implementation/relay/field/acceptance.py": {
+    "source": "PEW-11/lab3/field/acceptance.py",
+    "sha256": "4376606da7ffe8098831b59defd683d68e2ccc86563052146312212e4a076c40"
+  },
+  "implementation/relay/field/adjudication.py": {
+    "source": "PEW-11/lab3/field/adjudication.py",
+    "sha256": "deb51b3b2732837f8eea40e11621f19b3fe47d17e567c92475430362b145bb71"
+  },
+  "implementation/relay/field/catalog.py": {
+    "source": "PEW-11/lab3/field/catalog.py",
+    "sha256": "9c60df4b20abc8360ac0e4b86e2a527fb969545825185ff805a806a774d103ec"
+  },
+  "implementation/relay/field/design.py": {
+    "source": "PEW-11/lab3/field/design.py",
+    "sha256": "d8e3bb3c7fc44cbc529f392752310389c7defd43ece41c1147973ad91261ad7f"
+  },
+  "implementation/relay/field/dialogue.py": {
+    "source": "PEW-11/lab3/field/dialogue.py",
+    "sha256": "d627261cf0347cebc5f9033fb74140bd25de69f5465d139c187b34ddfec271fa"
+  },
+  "implementation/relay/field/expedition.py": {
+    "source": "PEW-11/lab3/field/expedition.py",
+    "sha256": "58694de338f5a58d433a5f4b3f6a8fd2c1a88cd03214bc49ceb0756c47e3dd02"
+  },
+  "implementation/relay/field/journal.py": {
+    "source": "PEW-11/lab3/field/journal.py",
+    "sha256": "5bc97f4b7a0615ec67882c219cdcde9951e9a0faf7a74b74e780cbd53f5b0ac2"
+  },
+  "implementation/relay/field/judge.py": {
+    "source": "PEW-11/lab3/field/judge.py",
+    "sha256": "bdc29057193e0cfcbd34a9fb112d4746447f28727a20296af9879a495cd9d521"
+  },
+  "implementation/relay/field/native.py": {
+    "source": "PEW-11/lab3/field/native.py",
+    "sha256": "48e3006f21daa68fc3baa85fe0af233e6e33a8f5b7528f785648314c1181c75b"
+  },
+  "implementation/relay/field/observations.py": {
+    "source": "PEW-11/lab3/field/observations.py",
+    "sha256": "75dc0ec3f0fc7d3236ed193618529e7159d9d9a05ed83055fd7885ea1f62fe1f"
+  },
+  "implementation/relay/field/repository.py": {
+    "source": "PEW-11/lab3/field/repository.py",
+    "sha256": "a7284d51f4dfc2f162ffbe984956de06a9c9ed1688e1b0f36eaa31ff876e85ed"
+  },
+  "implementation/relay/field/simulation.py": {
+    "source": "PEW-11/lab3/field/simulation.py",
+    "sha256": "8436036a70d133128cbec51f139c2758a68c502c760a1c8b0be0ece36d4bdc6d"
+  },
+  "implementation/relay/field/sql_clock.py": {
+    "source": "PEW-11/lab3/field/sql_clock.py",
+    "sha256": "b1170d27f23f9efabd363b8983687617565879e167124792780a6331793d256f"
+  },
+  "implementation/relay/field/studio.py": {
+    "source": "PEW-11/lab3/field/studio.py",
+    "sha256": "c5fb820bee3679a02ea7499fb80dcbdec77f7bddd6a9ba23cedde513b93468fb"
+  },
+  "implementation/relay/field/studio_source.py": {
+    "source": "PEW-11/lab3/field/studio_source.py",
+    "sha256": "53b97bc28f56f9ed9caada7ceaa273202f8050b9f2b90cac5aae405bdf72e9d3"
+  },
+  "implementation/relay/field/studio_guidance.py": {
+    "source": "PEW-11/lab3/field/studio_guidance.py",
+    "sha256": "948d3508818fb8a2e18681a5786b5693664bef557bf55bcff1aaebd28be4c221"
+  },
+  "implementation/relay/field/stream_reader.py": {
+    "source": "PEW-11/lab3/field/stream_reader.py",
+    "sha256": "71389ebeb594990d434920b23c1eca686899c1981626dc6d924221d70b056249"
+  },
+  "implementation/relay/field/workbench.py": {
+    "source": "PEW-11/lab3/field/workbench.py",
+    "sha256": "8391b4fd57e7d6933172dd6a2ae821c853e5d4b08598258e6e8d51e77f0be159"
+  },
+  "implementation/foundations/returns.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/returns.py",
+    "sha256": "127f3dd435dace09e30509dea7bd324936a5b4ba53cfd4818245d44fd303df3b"
+  },
+  "implementation/foundations/cognition.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/cognition.py",
+    "sha256": "9522175f5419cd9349c114d1c38797d811e028381fdfdf73c99b8e9b96c815aa"
+  },
+  "implementation/foundations/diagnostics.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/diagnostics.py",
+    "sha256": "757966eeef489d7ea04c0d687c32e3b6f8c71c9d61901d6e8d225bf536807401"
+  },
+  "implementation/foundations/grading.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/grading.py",
+    "sha256": "2b9b509b47cddb25bfae63bcfe57c7c83bcda375010892e555d3c7c3551fcdb9"
+  },
+  "implementation/foundations/assessment.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/assessment.py",
+    "sha256": "2844fa305cbbf73117707d2f6e8ed8a139ab7ff0c5688a51ac0b7c7d1a0f1695"
+  },
+  "implementation/foundations/tasks.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/tasks.py",
+    "sha256": "f37610e4982daa5c54518ba3cd55139a106645898cc289885971be0b5f15e6f5"
+  },
+  "implementation/foundations/acceptance.py": {
+    "source": "PEW-11/lab3/foundations/benchline/benchline/acceptance.py",
+    "sha256": "0af24d2bd16e66871886f18e12451b0824eb05dda7f1fdadee80ef5251e2717a"
+  },
+  "implementation/foundations/LICENCE": {
+    "source": "PEW-11/lab3/foundations/benchline/LICENCE",
+    "sha256": "1b7e88c93f4022cb733f29d9b997f117872653bb3465c1ace211495f9a99dece"
+  },
+  "implementation/foundations/earlier-tests/test_returns.py": {
+    "source": "PEW-05/benchline/tests/test_returns.py",
+    "sha256": "f733b933732d1a093a2dcb1216a796513c7c5627c41cd0b00c1a1b9a38c0e6c9"
+  },
+  "implementation/foundations/earlier-tests/test_diagnostics.py": {
+    "source": "PEW-05/benchline/tests/test_diagnostics.py",
+    "sha256": "c3486e33efb5ca8788816d8b0c616438ac8b6aca543870f301d98e35315f6129"
+  },
+  "implementation/foundations/earlier-tests/test_grading_v2.py": {
+    "source": "PEW-05/benchline/tests/test_grading_v2.py",
+    "sha256": "0679efc0bd8769fab4029d9cf7aebd3fb0ccb314f79903dde8ebca5412eea6a6"
+  },
+  "implementation/foundations/earlier-tests/test_observations.py": {
+    "source": "PEW-05/benchline/tests/test_observations.py",
+    "sha256": "2cda36aa4a0a149f9b8ade8d21a74ab6d82c144f4052925738ff6d9d3081d5c9"
+  }
+}

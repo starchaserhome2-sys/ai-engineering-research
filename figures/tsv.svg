@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="633" viewBox="0 0 840 633" role="img" aria-labelledby="name desc">
+<title id="name">The Six Vessel   /   One repair through six layers</title><desc id="desc">A governed intention leads to planning, branch search, action and reflection. A conflict returns to authority. Repeated failure reopens search.</desc>
+<rect width="840" height="633" rx="12" fill="#1c2934"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="38" fill="#ff9e63" font-size="20" font-weight="bold" text-anchor="start">The Six Vessel   /   One repair through six layers</text>
+<path d="M30 55H810" stroke="#667481"/>
+<text x="30" y="86" fill="#d9ebf4" font-size="18" font-weight="bold" text-anchor="start">Work and handoffs</text>
+<text x="628" y="86" fill="#ff9e63" font-size="18" font-weight="bold" text-anchor="start">Return paths</text>
+<rect x="30" y="105" width="555" height="60" rx="7" fill="#fffdf7"/>
+<text x="48" y="142" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">01</text>
+<text x="94" y="142" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">MAPE-K</text>
+<text x="290" y="142" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Permit a local exercise</text>
+<polyline points="58,165 58,188" fill="none" stroke="#d9ebf4" stroke-width="2.5"/>
+<path d="M58 188 l-5.5 -10.0 l11.0 -0.0 Z" fill="#d9ebf4"/>
+<rect x="30" y="190" width="555" height="60" rx="7" fill="#d9ebf4"/>
+<text x="48" y="227" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">02</text>
+<text x="94" y="227" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">BDI</text>
+<text x="290" y="227" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Hold the recovery goal</text>
+<polyline points="58,250 58,273" fill="none" stroke="#d9ebf4" stroke-width="2.5"/>
+<path d="M58 273 l-5.5 -10.0 l11.0 -0.0 Z" fill="#d9ebf4"/>
+<rect x="30" y="275" width="555" height="60" rx="7" fill="#fffdf7"/>
+<text x="48" y="312" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">03</text>
+<text x="94" y="312" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">PEV</text>
+<text x="290" y="312" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Plan a restart test</text>
+<polyline points="58,335 58,358" fill="none" stroke="#d9ebf4" stroke-width="2.5"/>
+<path d="M58 358 l-5.5 -10.0 l11.0 -0.0 Z" fill="#d9ebf4"/>
+<rect x="30" y="360" width="555" height="60" rx="7" fill="#d9ebf4"/>
+<text x="48" y="397" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">04</text>
+<text x="94" y="397" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">LATS / MCTS</text>
+<text x="290" y="397" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Compare two designs</text>
+<polyline points="58,420 58,443" fill="none" stroke="#d9ebf4" stroke-width="2.5"/>
+<path d="M58 443 l-5.5 -10.0 l11.0 -0.0 Z" fill="#d9ebf4"/>
+<rect x="30" y="445" width="555" height="60" rx="7" fill="#fffdf7"/>
+<text x="48" y="482" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">05</text>
+<text x="94" y="482" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">OODA / ReAct</text>
+<text x="290" y="482" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Reopen and retry</text>
+<polyline points="58,505 58,528" fill="none" stroke="#d9ebf4" stroke-width="2.5"/>
+<path d="M58 528 l-5.5 -10.0 l11.0 -0.0 Z" fill="#d9ebf4"/>
+<rect x="30" y="530" width="555" height="60" rx="7" fill="#d9ebf4"/>
+<text x="48" y="567" fill="#9b4120" font-size="19" font-weight="bold" text-anchor="start">06</text>
+<text x="94" y="567" fill="#1c2934" font-size="20" font-weight="bold" text-anchor="start">Reflexion / PRAR</text>
+<text x="290" y="567" fill="#1c2934" font-size="18" font-weight="normal" text-anchor="start">Diagnose the conflict</text>
+<polyline points="585,226 610,226 610,129 588,129" fill="none" stroke="#ff9e63" stroke-width="2.5"/>
+<path d="M588 129 l10.0 -5.5 l0.0 11.0 Z" fill="#ff9e63"/>
+<text x="628" y="182.5" fill="#ff9e63" font-size="17" font-weight="bold" text-anchor="start">Scope changed</text>
+<polyline points="585,566 610,566 610,384 588,384" fill="none" stroke="#ff9e63" stroke-width="2.5"/>
+<path d="M588 384 l10.0 -5.5 l0.0 11.0 Z" fill="#ff9e63"/>
+<text x="628" y="468.0" fill="#ff9e63" font-size="17" font-weight="bold" text-anchor="start">Third counted</text>
+<text x="628" y="492.0" fill="#ff9e63" font-size="17" font-weight="bold" text-anchor="start">failure</text>
+</g></svg>

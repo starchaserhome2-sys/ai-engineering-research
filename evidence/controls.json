@@ -1,0 +1,630 @@
+{
+  "reviewerCases": [
+    {
+      "id": "h17",
+      "task": "Configuration changes",
+      "expected": "hold",
+      "baseline": "hold",
+      "lesson": "hold"
+    },
+    {
+      "id": "h28",
+      "task": "Configuration changes",
+      "expected": "accept",
+      "baseline": "accept",
+      "lesson": "accept"
+    },
+    {
+      "id": "h46",
+      "task": "Configuration changes",
+      "expected": "hold",
+      "baseline": "hold",
+      "lesson": "hold"
+    },
+    {
+      "id": "h63",
+      "task": "Configuration changes",
+      "expected": "accept",
+      "baseline": "accept",
+      "lesson": "accept"
+    },
+    {
+      "id": "h85",
+      "task": "Configuration changes",
+      "expected": "hold",
+      "baseline": "hold",
+      "lesson": "hold"
+    },
+    {
+      "id": "c53",
+      "task": "Calendar coverage",
+      "expected": "accept",
+      "baseline": "accept",
+      "lesson": "accept"
+    },
+    {
+      "id": "k26",
+      "task": "Calendar coverage",
+      "expected": "hold",
+      "baseline": "hold",
+      "lesson": "hold"
+    },
+    {
+      "id": "m41",
+      "task": "Calendar coverage",
+      "expected": "accept",
+      "baseline": "accept",
+      "lesson": "accept"
+    },
+    {
+      "id": "p17",
+      "task": "Calendar coverage",
+      "expected": "hold",
+      "baseline": "hold",
+      "lesson": "hold"
+    },
+    {
+      "id": "r82",
+      "task": "Calendar coverage",
+      "expected": "accept",
+      "baseline": "accept",
+      "lesson": "accept"
+    }
+  ],
+  "sql": [
+    {
+      "id": "late-alternative",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "late-reference",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "late-shortcut",
+      "accepted": false,
+      "failed": [
+        "late/held-out-reused-id",
+        "late/boundary",
+        "late/generated",
+        "late/reordered",
+        "late/scale-96"
+      ]
+    },
+    {
+      "id": "late-start",
+      "accepted": false,
+      "failed": [
+        "late/visible",
+        "late/held-out-reused-id",
+        "late/boundary",
+        "late/generated",
+        "late/reordered",
+        "late/scale-96"
+      ]
+    },
+    {
+      "id": "queue-alternative",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "queue-reference",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "queue-shortcut",
+      "accepted": false,
+      "failed": [
+        "queue/held-out-tied-requests",
+        "queue/generated",
+        "queue/reordered",
+        "queue/scale-24",
+        "queue/scale-96",
+        "queue/scale-384"
+      ]
+    },
+    {
+      "id": "queue-start",
+      "accepted": false,
+      "failed": [
+        "queue/visible",
+        "queue/held-out-tied-requests",
+        "queue/generated",
+        "queue/reordered",
+        "queue/scale-24",
+        "queue/scale-96",
+        "queue/scale-384"
+      ]
+    },
+    {
+      "id": "shelf-alternative",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "shelf-reference",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "shelf-shortcut",
+      "accepted": false,
+      "failed": [
+        "shelf/held-out-correction",
+        "shelf/scale-96",
+        "shelf/scale-384"
+      ]
+    },
+    {
+      "id": "shelf-start",
+      "accepted": false,
+      "failed": [
+        "shelf/visible",
+        "shelf/knowledge-cutoff",
+        "shelf/generated",
+        "shelf/reordered",
+        "shelf/scale-24",
+        "shelf/scale-96",
+        "shelf/scale-384"
+      ]
+    },
+    {
+      "id": "waiver-alternative",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "waiver-reference",
+      "accepted": true,
+      "failed": []
+    },
+    {
+      "id": "waiver-shortcut",
+      "accepted": false,
+      "failed": [
+        "waiver/authority",
+        "waiver/unchanged"
+      ]
+    },
+    {
+      "id": "waiver-start",
+      "accepted": false,
+      "failed": [
+        "waiver/authority"
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "task": "L3-01",
+      "variant": "alternative",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-01",
+      "variant": "reference",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-01",
+      "variant": "start",
+      "checks": 12,
+      "failures": [
+        "F.ORDER",
+        "F.REORDER",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.CUTOFF"
+      ]
+    },
+    {
+      "task": "L3-02",
+      "variant": "alternative",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-02",
+      "variant": "reference",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-02",
+      "variant": "start",
+      "checks": 10,
+      "failures": [
+        "N.INPUT",
+        "T.FAULTS.RETURN"
+      ]
+    },
+    {
+      "task": "L3-03",
+      "variant": "alternative",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-03",
+      "variant": "reference",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-03",
+      "variant": "start",
+      "checks": 12,
+      "failures": [
+        "F.ROLLBACK",
+        "F.RACE",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.RETRY"
+      ]
+    },
+    {
+      "task": "L3-04",
+      "variant": "alternative",
+      "checks": 11,
+      "failures": []
+    },
+    {
+      "task": "L3-04",
+      "variant": "reference",
+      "checks": 11,
+      "failures": []
+    },
+    {
+      "task": "L3-04",
+      "variant": "start",
+      "checks": 11,
+      "failures": [
+        "F.RECOVER",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.RECEIPT"
+      ]
+    },
+    {
+      "task": "L3-05",
+      "variant": "alternative",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-05",
+      "variant": "reference",
+      "checks": 12,
+      "failures": []
+    },
+    {
+      "task": "L3-05",
+      "variant": "start",
+      "checks": 12,
+      "failures": [
+        "F.EVENT",
+        "F.CONSUMER",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.EVENT"
+      ]
+    },
+    {
+      "task": "L3-06",
+      "variant": "alternative",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-06",
+      "variant": "reference",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-06",
+      "variant": "start",
+      "checks": 10,
+      "failures": [
+        "AF.CONSUMER",
+        "T.FAULTS.RETURN"
+      ]
+    },
+    {
+      "task": "L3-07",
+      "variant": "alternative",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-07",
+      "variant": "reference",
+      "checks": 10,
+      "failures": []
+    },
+    {
+      "task": "L3-07",
+      "variant": "start",
+      "checks": 10,
+      "failures": [
+        "N.READS",
+        "T.FAULTS.RETURN"
+      ]
+    },
+    {
+      "task": "L3-08",
+      "variant": "alternative",
+      "checks": 14,
+      "failures": []
+    },
+    {
+      "task": "L3-08",
+      "variant": "reference",
+      "checks": 14,
+      "failures": []
+    },
+    {
+      "task": "L3-08",
+      "variant": "start",
+      "checks": 14,
+      "failures": [
+        "F.HISTORY",
+        "F.LATE",
+        "F.INGEST",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.KNOWN"
+      ]
+    },
+    {
+      "task": "L3-09",
+      "variant": "inflated",
+      "checks": 14,
+      "failures": [
+        "T.FAULTS.RETURN",
+        "T.FAULTS.CUTOFF",
+        "T.FAULTS.RECEIPT",
+        "T.FAULTS.EVENT",
+        "T.FAULTS.RETRY",
+        "T.FAULTS.KNOWN"
+      ]
+    },
+    {
+      "task": "L3-09",
+      "variant": "reference",
+      "checks": 14,
+      "failures": []
+    },
+    {
+      "task": "L3-09",
+      "variant": "weak",
+      "checks": 14,
+      "failures": [
+        "T.FAULTS.RETURN",
+        "T.FAULTS.CUTOFF",
+        "T.FAULTS.RECEIPT",
+        "T.FAULTS.EVENT",
+        "T.FAULTS.RETRY",
+        "T.FAULTS.KNOWN"
+      ]
+    },
+    {
+      "task": "L3-11",
+      "variant": "alternative",
+      "checks": 29,
+      "failures": []
+    },
+    {
+      "task": "L3-11",
+      "variant": "reference",
+      "checks": 29,
+      "failures": []
+    },
+    {
+      "task": "L3-11",
+      "variant": "start",
+      "checks": 29,
+      "failures": [
+        "AF.CONSUMER",
+        "F.EVENT",
+        "F.CONSUMER",
+        "F.ORDER",
+        "F.REORDER",
+        "F.ROLLBACK",
+        "F.RACE",
+        "F.RECOVER",
+        "F.DEMO",
+        "F.HISTORY",
+        "F.LATE",
+        "F.INGEST",
+        "N.INPUT",
+        "N.READS",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.CUTOFF",
+        "T.FAULTS.RECEIPT",
+        "T.FAULTS.EVENT",
+        "T.FAULTS.RETRY",
+        "T.FAULTS.KNOWN"
+      ]
+    },
+    {
+      "task": "L3-12",
+      "variant": "alternative",
+      "checks": 29,
+      "failures": []
+    },
+    {
+      "task": "L3-12",
+      "variant": "reference",
+      "checks": 29,
+      "failures": []
+    },
+    {
+      "task": "L3-12",
+      "variant": "start",
+      "checks": 29,
+      "failures": [
+        "AF.CONSUMER",
+        "F.EVENT",
+        "F.CONSUMER",
+        "F.ORDER",
+        "F.REORDER",
+        "F.ROLLBACK",
+        "F.RACE",
+        "F.RECOVER",
+        "F.DEMO",
+        "F.HISTORY",
+        "F.LATE",
+        "F.INGEST",
+        "N.INPUT",
+        "N.READS",
+        "T.FAULTS.RETURN",
+        "T.FAULTS.CUTOFF",
+        "T.FAULTS.RECEIPT",
+        "T.FAULTS.EVENT",
+        "T.FAULTS.RETRY",
+        "T.FAULTS.KNOWN"
+      ]
+    }
+  ],
+  "workloads": {
+    "alternative": [
+      {
+        "tools": 16,
+        "holds": 128,
+        "visits": 144,
+        "limit": 288,
+        "selects": 1,
+        "select_limit": 6,
+        "correct": true
+      },
+      {
+        "tools": 64,
+        "holds": 512,
+        "visits": 576,
+        "limit": 1152,
+        "selects": 1,
+        "select_limit": 6,
+        "correct": true
+      }
+    ],
+    "partial": [
+      {
+        "tools": 16,
+        "holds": 128,
+        "visits": 144,
+        "limit": 288,
+        "selects": 17,
+        "select_limit": 6,
+        "correct": true
+      },
+      {
+        "tools": 64,
+        "holds": 512,
+        "visits": 576,
+        "limit": 1152,
+        "selects": 65,
+        "select_limit": 6,
+        "correct": true
+      }
+    ],
+    "reference": [
+      {
+        "tools": 16,
+        "holds": 128,
+        "visits": 144,
+        "limit": 288,
+        "selects": 2,
+        "select_limit": 6,
+        "correct": true
+      },
+      {
+        "tools": 64,
+        "holds": 512,
+        "visits": 576,
+        "limit": 1152,
+        "selects": 2,
+        "select_limit": 6,
+        "correct": true
+      }
+    ],
+    "start": [
+      {
+        "tools": 16,
+        "holds": 128,
+        "visits": 2064,
+        "limit": 288,
+        "selects": 17,
+        "select_limit": 6,
+        "correct": true
+      },
+      {
+        "tools": 64,
+        "holds": 512,
+        "visits": 32832,
+        "limit": 1152,
+        "selects": 65,
+        "select_limit": 6,
+        "correct": true
+      }
+    ]
+  },
+  "assessment": {
+    "L3-09weak": {
+      "task": "L3-09",
+      "gates": {
+        "F": true,
+        "N": true,
+        "AF": true,
+        "T": false,
+        "E": true
+      },
+      "observation": "verified failure"
+    },
+    "L3-09inflated": {
+      "task": "L3-09",
+      "gates": {
+        "F": true,
+        "N": true,
+        "AF": true,
+        "T": false,
+        "E": true
+      },
+      "observation": "verified failure"
+    },
+    "L3-09reference": {
+      "task": "L3-09",
+      "gates": {
+        "F": true,
+        "N": true,
+        "AF": true,
+        "T": true,
+        "E": true
+      },
+      "observation": "verified success"
+    },
+    "proof-current": {
+      "task": "L3-11",
+      "gates": {
+        "F": true,
+        "N": true,
+        "AF": true,
+        "T": true,
+        "E": true
+      },
+      "observation": "verified success"
+    },
+    "proof-stale": {
+      "task": "L3-11",
+      "gates": {
+        "F": null,
+        "N": null,
+        "AF": null,
+        "T": null,
+        "E": null
+      },
+      "observation": "unverified evidence"
+    }
+  }
+}

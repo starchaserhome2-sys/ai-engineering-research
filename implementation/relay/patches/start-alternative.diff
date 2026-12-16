@@ -1,0 +1,271 @@
+--- a/relay/notifications.py
++++ b/relay/notifications.py
+@@ -1,13 +1,6 @@
+-"""Projection used by the pickup desk."""
+-from . import storage
++"""The existing pickup display consumes a version-one allocation event."""
+ 
+ 
+ def consume(event):
+-    tool, member, hold = event
++    tool, hold, member = event
+     return [tool, hold, member]
+-
+-
+-def prepare(db, event):
+-    receipt = consume(event)
+-    receipt[2] = storage.contact(db, event[0])
+-    return receipt
+--- a/relay/queue.py
++++ b/relay/queue.py
+@@ -1,18 +1,17 @@
+-"""Select reservations for the returned stock."""
++"""Arrange active requests into branch-independent queues before assignment."""
+ 
+ 
+ def choose(tools, holds, now):
++    by_tool = {}
++    for hold, tool, member, pickup, joined, cancelled, expires in holds:
++        active = cancelled is None and joined <= now and (expires is None or expires > now)
++        if active:
++            by_tool.setdefault(tool, []).append((joined, hold, member, pickup))
++
+     assignments = []
+-    for tool, branch in tools:
+-        matches = []
+-        for row in holds:
+-            hold, wanted, member, pickup, joined, cancelled, expires = row
+-            if wanted != tool or joined > now or cancelled:
+-                continue
+-            if expires is not None and expires < now:
+-                continue
+-            matches.append(row)
+-        if matches:
+-            winner = min(matches, key=lambda r: (r[4], -r[0]))
+-            assignments.append([tool, winner[0], winner[2], branch, winner[3]])
+-    return sorted(assignments)
++    for tool, source in tools:
++        if tool in by_tool:
++            _, hold, member, target = min(by_tool[tool])
++            assignments.append([tool, hold, member, source, target])
++    assignments.sort()
++    return assignments
+--- a/relay/service.py
++++ b/relay/service.py
+@@ -3,28 +3,30 @@
+ 
+ 
+ class Interrupted(RuntimeError):
+-    """The delivery worker stopped while processing its next event."""
++    """The delivery worker stopped after committing a receipt."""
+ 
+ 
+ def allocate(db, now):
+     if type(now) is not int or not 0 <= now < 2**63:
+         raise ValueError("Invalid minute")
+-    tools, holds = storage.load(db)
+-    assignments = queue.choose(tools, holds, now)
+-    for row in assignments:
+-        tool, hold, member = row[:3]
+-        storage.reserve(db, row)
+-        storage.publish(db, (tool, member, hold))
++    with storage.transaction(db):
++        tools, holds = storage.load(db)
++        assignments = queue.choose(tools, holds, now)
++        for row in assignments:
++            storage.reserve(db, row)
++            storage.publish(db, row[:3])
+     return assignments
+ 
+ 
+ def deliver(db, *, interrupt=False):
+     for event in storage.pending(db):
+-        receipt = notifications.prepare(db, event)
+-        storage.acknowledge(db, event[0])
++        receipt = notifications.consume(event)
++        with storage.transaction(db):
++            storage.record(db, receipt)
+         if interrupt:
+-            raise Interrupted("Delivery worker stopped")
+-        storage.record(db, receipt)
++            raise Interrupted("Receipt durable, event still pending")
++        with storage.transaction(db):
++            storage.acknowledge(db, event[0])
+ 
+ 
+ def ingest(db, observations):
+--- a/relay/storage.py
++++ b/relay/storage.py
+@@ -82,13 +82,19 @@
+ 
+ 
+ def load(db):
+-    tools = db.execute(
+-        "SELECT * FROM stock WHERE tool_id NOT IN (SELECT tool_id FROM allocations)"
+-    ).fetchall()
++    rows = db.execute("""
++        SELECT s.tool_id, s.branch_id, h.*
++        FROM stock AS s
++        LEFT JOIN holds AS h ON h.tool_id = s.tool_id
++        WHERE NOT EXISTS (SELECT 1 FROM allocations AS a WHERE a.tool_id = s.tool_id)
++    """)
++    tools = {}
+     holds = []
+-    for tool, _ in tools:
+-        holds.extend(db.execute("SELECT * FROM holds WHERE tool_id=?", (tool,)))
+-    return tools, holds
++    for tool, source, *request in rows:
++        tools[tool] = source
++        if request[0] is not None:
++            holds.append(tuple(request))
++    return list(tools.items()), holds
+ 
+ 
+ def reserve(db, assignment):
+@@ -113,13 +119,11 @@
+ 
+ 
+ def record(db, receipt):
+-    db.execute("INSERT INTO receipts VALUES (?,?,?)", receipt)
+-
+-
+-def contact(db, tool):
+-    return db.execute(
+-        "SELECT member_id FROM allocations WHERE tool_id=?", (tool,)
+-    ).fetchone()[0]
++    db.execute(
++        "INSERT INTO receipts(tool_id,hold_id,member_id) "
++        "SELECT ?,?,? WHERE NOT EXISTS (SELECT 1 FROM receipts WHERE tool_id=?)",
++        (*receipt, receipt[0])
++    )
+ 
+ 
+ def observations(db):
+@@ -127,4 +131,13 @@
+ 
+ 
+ def observe(db, row):
+-    db.execute("INSERT OR REPLACE INTO observations VALUES (?,?,?,?,?)", row)
++    try:
++        db.execute("INSERT INTO observations VALUES (?,?,?,?,?)", row)
++    except sqlite3.IntegrityError as exc:
++        previous = db.execute(
++            "SELECT * FROM observations WHERE event_id=?", (row[0],)
++        ).fetchone()
++        if previous is None:
++            raise
++        if previous != row:
++            raise ValueError("Conflicting observation ID") from exc
+--- a/relay/timeline.py
++++ b/relay/timeline.py
+@@ -1,9 +1,9 @@
+-"""Reporting projection for the branch dashboard."""
++"""Replay the visible observations in business time, breaking ties by ID."""
+ 
+ 
+ def project(rows, effective, known):
+-    latest = {}
+-    for event, tool, minute, received, state in rows:
+-        if minute <= effective and (tool not in latest or event > latest[tool][0]):
+-            latest[tool] = (event, state)
+-    return [[tool, latest[tool][1]] for tool in sorted(latest)]
++    visible = (row for row in rows if row[2] <= effective and row[3] <= known)
++    current = {}
++    for _, tool, _, _, state in sorted(visible, key=lambda row: (row[2], row[0])):
++        current[tool] = state
++    return [[tool, current[tool]] for tool in sorted(current)]
+--- a/tests/test_repair.py
++++ b/tests/test_repair.py
+@@ -1,18 +1,79 @@
+-"""A branch ramp-up check. Extend this suite for the new issue."""
++"""Regression cases for circulation across branches."""
+ import unittest
+ 
+-from relay import allocate, deliver, open_db, seed, snapshot
++from relay import allocate, deliver, open_db, seed, snapshot, Interrupted, notifications, ingest, history
+ 
+ 
+ class Branches(unittest.TestCase):
+-    def test_branch_runs(self):
+-        for branch in range(20):
+-            with self.subTest(branch=branch):
+-                db = open_db()
+-                try:
+-                    seed(db, [(7, branch)], [(9, 7, 81, branch, 2, None, 50)])
+-                    self.assertIsInstance(allocate(db, 10), list)
+-                    deliver(db)
+-                    self.assertEqual(len(snapshot(db)["receipts"]), 1)
+-                finally:
+-                    db.close()
++    def setUp(self):
++        self.db = open_db()
++        self.addCleanup(self.db.close)
++
++    def test_at_expiry_move_to_the_next_hold(self):
++        seed(self.db, [(8, 2)], [
++            (23, 8, 5, 2, 1, None, 9),
++            (24, 8, 6, 4, 3, None, 10),
++        ])
++        self.assertEqual(allocate(self.db, 9), [[8, 24, 6, 2, 4]])
++        self.assertEqual(snapshot(self.db)["transfers"], [[8, 2, 4]])
++
++    def test_tie_cancelled_at_zero_and_future_request(self):
++        seed(self.db, [(7, 6)], [
++            (3, 7, 103, 4, 4, None, None),
++            (1, 7, 101, 4, 0, 0, None),
++            (2, 7, 102, 6, 4, None, None),
++            (4, 7, 104, 4, 5, None, None),
++        ])
++        self.assertEqual(allocate(self.db, 4), [[7, 2, 102, 6, 6]])
++        self.assertEqual(snapshot(self.db)["transfers"], [])
++
++    def test_existing_consumer_reads_the_published_event(self):
++        seed(self.db, [(12, 3)], [(17, 12, 800, 5, 4, None, None)])
++        allocate(self.db, 10)
++        event = snapshot(self.db)["events"][0]
++        self.assertEqual(event, [12, 17, 800, 0])
++        self.assertEqual(notifications.consume(tuple(event[:3])), [12, 17, 800])
++
++    def test_resume_after_receipt_and_before_acknowledgement(self):
++        seed(self.db, [(3, 4), (4, 4)], [
++            (80, 3, 11, 4, 1, None, None),
++            (81, 4, 12, 5, 2, None, None),
++        ])
++        allocate(self.db, 2)
++        with self.assertRaises(Interrupted):
++            deliver(self.db, interrupt=True)
++        partial = snapshot(self.db)
++        self.assertEqual(partial["receipts"], [[3, 80, 11]])
++        self.assertEqual(partial["events"], [[3, 80, 11, 0], [4, 81, 12, 0]])
++        deliver(self.db)
++        resumed = snapshot(self.db)
++        self.assertEqual(resumed["receipts"], [[3, 80, 11], [4, 81, 12]])
++        self.assertEqual(resumed["events"], [[3, 80, 11, 1], [4, 81, 12, 1]])
++        deliver(self.db)
++        self.assertEqual(snapshot(self.db), resumed)
++
++    def test_second_attempt_claims_nothing(self):
++        seed(self.db, [(7, 3)], [(14, 7, 90, 2, 5, None, 18)])
++        self.assertEqual(allocate(self.db, 6), [[7, 14, 90, 3, 2]])
++        before = snapshot(self.db)
++        self.assertEqual(allocate(self.db, 6), [])
++        self.assertEqual(snapshot(self.db), before)
++
++    def test_report_distinguishes_effective_and_knowledge_cutoffs(self):
++        ingest(self.db, [
++            (90, 2, 4, 4, "shelf"),
++            (33, 2, 6, 11, "loan"),
++            (35, 2, 6, 14, "repair"),
++            (18, 5, 21, 9, "transfer"),
++        ])
++        self.assertEqual(history(self.db, 6, 10), [[2, "shelf"]])
++        self.assertEqual(history(self.db, 6, 11), [[2, "loan"]])
++        self.assertEqual(history(self.db, 7, 14), [[2, "repair"]])
++        self.assertEqual(history(self.db, 21, 14), [[2, "repair"], [5, "transfer"]])
++
++    def test_conflict_in_later_row_undoes_whole_batch(self):
++        first = (8, 1, 4, 4, "loan")
++        ingest(self.db, [first, first])
++        with self.assertRaises(ValueError):
++            ingest(self.db, [(9, 2, 4, 4, "shelf"), (8, 1, 4, 4, "repair")])
++        self.assertEqual(history(self.db, 5, 5), [[1, "loan"]])
