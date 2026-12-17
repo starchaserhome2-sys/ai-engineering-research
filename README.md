@@ -2,9 +2,11 @@
 
 **[Ntshembho Mhlongo](https://github.com/starchaserhome2-sys) · Independent AI engineering research · South Africa · December 2026**
 
-A returned drill goes to the right borrower. The worker stops between recording a pickup and acknowledging the event. When the desk reopens, the notice is missing. How could a reviewer tell whether an AI-generated repair actually solved the problem?
+**What engineering responsibilities can we delegate to artificial intelligence, and how can we establish whether the resulting software deserves to be trusted?**
 
-I design agentic developer tools, model engineering responsibilities and study which obligations a human reviewer can verify. This publication follows that question from simulated work to source code and actual model sessions.
+A library allocates a returned drill to the right borrower. The software marks the pickup notice as sent, then stops before recording a receipt. On restart, the only retry is skipped. A test that checks the borrower alone would pass. How would you test the repair?
+
+I designed Relay, a fictional tool lending service, so readers can examine that question through requirements, code, tests and recorded model sessions. My [engineering journey](JOURNEY.md) began with a spreadsheet and a private quantitative system. The [implementation map](INSIDE.md) shows which ideas reached a prototype and which still need testing.
 
 [All 17 chapters](chapters/README.md) · [Implementation and tests](implementation/README.md) · [Hosted attempts](sessions/README.md) · [Authorship](AUTHORSHIP.md)
 
@@ -18,6 +20,12 @@ I design agentic developer tools, model engineering responsibilities and study w
 2. **Five minutes** · Follow [Nemotron Ultra through all 13 requests](sessions/orchestration-ultra-l3-01-f.md). Two checks passed before the queue edit. The edited draft received no execution result.
 3. **Thirty minutes** · Walk through [Relay, the synthetic lending service](guides/relay.md). Compare [partial delivery](implementation/relay/states/partial/relay/service.py) and [reference delivery](implementation/relay/states/reference/relay/service.py). Read the [interruption tests](implementation/relay/tests/test_judge.py) alongside the [four recorded outcomes](guides/acceptance.md#four-prepared-revisions).
 
+## What changed after the first trials
+
+Across six Nemotron Lightning sessions, reading files one at a time accounted for **42 of 57 requests**. I directed a change to let an agent request several files together. [Trace the bottleneck](chapters/07.md) and [inspect the grouped-read implementation](implementation/relay/field/studio_source.py#L166-L185).
+
+The [15 hosted attempts](sessions/README.md) comprised six Lightning runs, a rejected Bolt request and eight later calibration attempts with Super VL or Ultra, including one service error. All concerned the same reservation expiry rule. The later attempts produced two draft edits. Neither was submitted or independently verified. The models and interfaces varied, so I cannot attribute the edits to grouped reads.
+
 ## Follow a research question
 
 | Question | Design and evidence |
@@ -27,9 +35,9 @@ I design agentic developer tools, model engineering responsibilities and study w
 | When should a retry become a new plan? | [The Six Vessel architecture](guides/six-vessel.md) · [Historical implementation boundaries](chapters/05.md). Six proposed layers, one scripted recovery case. |
 | What does an assistant need to see? | [Three retrieval paths](guides/context.md) · [A structured prompt](guides/prompt.md) · [Lightning F](sessions/lightning-f.md). The two alternative retrieval paths are illustrations. |
 | How does a requirement reach release? | [Agentic software development lifecycle](guides/lifecycle.md) · [Practical Anti-TSV tooling](chapters/11.md) · [Public Anti-TSV implementation](https://github.com/starchaserhome2-sys/anti-tsv-workflows). |
-| Did scheduling improve delivery? | [Benchline design and twelve tasks](guides/conditions.md) · [Research observations](evidence/findings.md). Fifteen attempts, two edits, zero submissions. The planned comparison remains unrun. |
+| How could we test scheduling? | [Benchline design and twelve tasks](guides/conditions.md) · [Research observations](evidence/findings.md). The planned comparison of the six environments remains open. |
 
-My private quantitative project MLQAHFTSS prompted questions about continuity and delegation. The [decision history](JOURNEY.md) and [case study](chapters/15.md) explain why I made the publication usable without operating the laboratory. The [capability assessments](INSIDE.md) distinguish prototypes, exercised components, empirical observations and proposals. The [research roadmap](chapters/17.md) describes tests that could change my conclusions.
+The [publication case study](chapters/15.md) explains why I made the work inspectable without running the laboratory. The [research roadmap](chapters/17.md) describes tests that could change my conclusions.
 
 ## Read the evidence in context
 
